@@ -1,0 +1,392 @@
+REPLIT AI WEBSITE MASTER PROMPT FOR LEGA FASHION
+
+Create an ultra-luxury futuristic AI-powered fashion ecosystem website for LEGA Fashion inspired by the digital experience quality of Louis Vuitton, Gucci, Chanel, Dior, Prada, and Balenciaga.
+
+The website must feel cinematic, premium, emotional, elegant, modern, and AI futuristic.
+
+Use a luxury black + gold aesthetic with smooth animations, premium typography, glassmorphism, cinematic transitions, luxury lighting effects, AI interactions, and immersive 3D experiences.
+
+BRAND DETAILS
+Brand Name
+
+LEGA Fashion
+
+Brand Slogan
+
+“Live Everyday With Glamour And Authenticity”
+
+Tagline
+
+“Fashion That Defines You”
+
+Brand Values
+Luxury
+Authenticity
+Confidence
+Premium Craftsmanship
+AI Fashion Innovation
+Personalization
+Elegance
+Timeless Design
+CONTACT DETAILS
+Office Address
+
+B-220, CR Park, New Delhi-110019
+
+Phone Numbers
+
+8420446661
+8240054247
+09734605040
+
+Email
+
+Care@legafashion.com
+
+Instagram
+
+https://www.instagram.com/legafashion__/
+
+Facebook
+
+https://www.facebook.com/share/17bZqn2gyi/
+
+WEBSITE GOAL
+
+Build a next-generation AI Virtual Fashion World where customers can:
+
+Customize dresses
+Customize handbags
+Customize luxury shoes
+Experience AI fashion styling
+Try virtual outfits
+Get AI body-fit recommendations
+Get luxury recommendations based on personality
+Design products in real-time
+Explore immersive 3D fashion environments
+Shop luxury collections
+Experience premium storytelling
+
+The website should feel like entering a futuristic luxury fashion universe.
+
+MAIN WEBSITE STRUCTURE
+1. HERO SECTION
+
+Create a cinematic luxury homepage with:
+
+Fullscreen video background
+Gold glowing LEGA logo
+Slow luxury camera movements
+Premium luxury soundtrack option
+Animated luxury particles
+AI fashion assistant popup
+“Enter The LEGA World” button
+“Design Your Style With AI” button
+
+Add premium animations similar to:
+
+Apple
+Gucci
+LV
+Chanel
+2. AI VIRTUAL FASHION STUDIO
+
+Create a futuristic AI-powered customization engine.
+
+Users should be able to customize:
+
+A. Dresses
+
+Options:
+
+Fabric material
+Silk
+Satin
+Velvet
+Cotton
+Leather
+Premium blends
+
+Customization:
+
+Color selector
+Luxury color palette
+Neck styles
+Sleeve styles
+Fit type
+Embroidery
+Luxury patterns
+Length
+Occasion selection
+Party / Wedding / Office / Luxury Dinner
+
+AI Features:
+
+AI outfit recommendation
+AI style generator
+AI body-fit analysis
+AI occasion styling
+AI fashion suggestions
+B. Luxury Shoes Customization
+
+Options:
+
+Heels
+Sneakers
+Boots
+Luxury sandals
+Premium formal shoes
+
+Customization:
+
+Material
+Leather
+Patent leather
+Suede
+Velvet
+Luxury fabric
+
+Features:
+
+Heel height selector
+Color customization
+Gold accessories
+Sole customization
+Comfort level
+Luxury engraving
+
+AI Features:
+
+Foot shape analysis
+Comfort prediction
+AI luxury recommendation
+C. Luxury Handbags Customization
+
+Customization:
+
+Bag shape
+Leather type
+Premium textures
+Gold/silver hardware
+Strap styles
+Monogram initials
+Internal compartments
+Luxury finishing
+Limited edition options
+
+AI Features:
+
+AI luxury styling assistant
+Outfit matching
+Smart recommendations
+3. PRICE RANGE SYSTEM
+
+Create luxury product segmentation:
+
+LOW LUXURY
+
+Affordable premium collection
+
+MID LUXURY
+
+Elite collection
+
+HIGH LUXURY
+
+Ultra premium designer collection
+
+Each section should have:
+
+Unique animations
+Different luxury themes
+Premium presentation
+Luxury storytelling
+4. AI BODY MAPPING SYSTEM
+
+Create advanced AI fashion technology where users can:
+
+Upload body photo
+Scan body measurements
+Generate virtual avatar
+Try outfits virtually
+See realistic fitting simulation
+Get size recommendations
+See outfit draping in real-time
+
+Include:
+
+AI face mapping
+AI body structure analysis
+Skin tone matching
+Personalized luxury recommendations
+5. VIRTUAL FASHION WORLD
+
+Create a futuristic metaverse-like experience.
+
+Features:
+
+Virtual luxury showroom
+3D fashion runway
+Interactive luxury store
+AI shopping assistant
+Digital mirrors
+Luxury ambient lighting
+Floating fashion elements
+Cinematic transitions
+6. PREMIUM COLLECTIONS SECTION
+
+Create sections for:
+
+Luxury Dresses
+Luxury Shoes
+Luxury Bags
+Bridal Collection
+Evening Collection
+Limited Edition
+Celebrity Collection
+AI Generated Collection
+
+Use:
+
+Cinematic cards
+Hover animations
+3D effects
+Smooth luxury transitions
+7. AI STYLIST CHATBOT
+
+Create an advanced AI stylist assistant.
+
+Features:
+
+Fashion recommendations
+Outfit combinations
+Occasion styling
+Luxury consultation
+Size recommendations
+Personalized shopping
+Smart AI conversations
+
+Add floating luxury AI assistant UI.
+
+8. CLIENT EXPERIENCE SYSTEM
+
+Create:
+
+VIP membership system
+Luxury user dashboard
+Wishlist
+Personalized recommendations
+AI fashion history
+Saved customization designs
+Appointment booking
+Premium customer support
+9. SOCIAL MEDIA SECTION
+
+Create luxury social wall integrating:
+
+Instagram feed
+Facebook feed
+Fashion reels
+Luxury campaigns
+10. TECHNOLOGY STACK
+
+Use:
+
+React
+Next.js
+Tailwind CSS
+Framer Motion
+Three.js
+GSAP animations
+AI integrations
+WebGL
+Firebase or Supabase
+Stripe payment gateway
+11. ADVANCED WEBSITE FEATURES
+
+Include:
+
+Dark luxury mode
+Cinematic loading screen
+Luxury cursor effects
+AI voice assistant
+Smooth page transitions
+3D product visualization
+AR try-on system
+AI recommendation engine
+Mobile-first premium experience
+Super fast performance
+SEO optimized structure
+12. COLOR THEME
+
+Primary:
+
+Black
+Gold
+Champagne gold
+
+Accent:
+
+White
+Luxury bronze
+
+Design Style:
+
+Minimal luxury
+Cinematic elegance
+Premium futuristic fashion
+13. TYPOGRAPHY
+
+Use luxury typography similar to:
+
+Chanel
+Dior
+Gucci
+LV
+
+Elegant serif + modern sans-serif combination.
+
+14. WEBSITE PAGES
+
+Create:
+
+Home
+AI Fashion Studio
+Luxury Collections
+Virtual Try-On
+Custom Design
+Shoes
+Bags
+Dresses
+Bridal
+Limited Edition
+AI Stylist
+About LEGA
+Contact
+VIP Membership
+15. ABOUT LEGA SECTION
+
+Write premium brand storytelling:
+“LEGA Fashion represents the future of luxury fashion where timeless elegance meets artificial intelligence. Every design is crafted to empower confidence, beauty, and authenticity.”
+
+16. FOOTER
+
+Luxury footer with:
+
+Gold glowing logo
+Quick links
+Contact details
+Newsletter
+Social icons
+Premium animations
+17. EXTRA PREMIUM EFFECTS
+
+Add:
+
+Floating gold particles
+Luxury hover lighting
+Cinematic transitions
+AI luxury glow effects
+Interactive luxury reflections
+Premium parallax scrolling
+Ultra smooth animations

@@ -1,0 +1,62 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "vNjW1e2abl4zY6asUkxQg"
+uri = "file://artifacts/lega-fashion/public/images/hero-bg.png"
+type = "image"
+title = "cinematic dark luxury fashion hero"
+
+[[generated]]
+id = "N1NDyUil81HQ_kvxRe29K"
+uri = "file://artifacts/lega-fashion/public/images/dress-featured.png"
+type = "image"
+title = "featured luxury evening dress"
+
+[[generated]]
+id = "iB2XPjA2UsU1_zg4nyRJc"
+uri = "file://artifacts/lega-fashion/public/images/shoes-featured.png"
+type = "image"
+title = "featured luxury high heels"
+
+[[generated]]
+id = "AVb-ifRDotArzjlgdstjp"
+uri = "file://artifacts/lega-fashion/public/images/bags-featured.png"
+type = "image"
+title = "featured luxury designer handbag"
+
+[[generated]]
+id = "rXb8UH-z37ZM_T2Dd2Hia"
+uri = "file://artifacts/lega-fashion/public/images/bridal-hero.png"
+type = "image"
+title = "dramatic luxury bridal gown"
+
+[[generated]]
+id = "tz7pUFescrPTABRqFqXJw"
+uri = "file://artifacts/lega-fashion/public/images/social-1.png"
+type = "image"
+title = "social wall fashion shot 1"
+
+[[generated]]
+id = "Czrs_IhBl1ix-hseZvmvL"
+uri = "file://artifacts/lega-fashion/public/images/social-2.png"
+type = "image"
+title = "social wall fashion shot 2"
+
+[[generated]]
+id = "7WPYUgudrhaqASim-nQRk"
+uri = "file://artifacts/lega-fashion/public/images/social-3.png"
+type = "image"
+title = "social wall fashion shot 3"
+
+[[generated]]
+id = "DitRBcZuZxpYoLa3Fkt20"
+uri = "file://artifacts/lega-fashion/public/images/social-4.png"
+type = "image"
+title = "social wall fashion shot 4"
+
+[[generated]]
+id = "iMzsCvPYOfRHk9vhF7S0h"
+uri = "file://artifacts/lega-fashion/public/images/social-5.png"
+type = "image"
+title = "social wall fashion shot 5"
