@@ -26,7 +26,6 @@ function StoreProduct({ product }: { product: WooCommerceProduct }) {
       name={product.name}
       image={productImage(product, fallback)}
       price={formatStorePrice(product)}
-      tier="MID LUXURY"
       category={productCategory(product)}
       permalink={product.permalink}
       flipkartUrl={getFlipkartProductUrl(product.sku)}
