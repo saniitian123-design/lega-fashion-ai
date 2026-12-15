@@ -20,7 +20,7 @@ export function ProductCard({
   name,
   image,
   price,
-  tier = "MID LUXURY",
+  tier,
   category,
   permalink,
   flipkartUrl,
@@ -48,11 +48,13 @@ export function ProductCard({
           className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
 
-        <div className="absolute top-3 left-3">
-          <Badge variant="outline" className={`text-[10px] tracking-wider ${tierClass} backdrop-blur-md`}>
-            {tier}
-          </Badge>
-        </div>
+        {tier && (
+          <div className="absolute top-3 left-3">
+            <Badge variant="outline" className={`text-[10px] tracking-wider ${tierClass} backdrop-blur-md`}>
+              {tier}
+            </Badge>
+          </div>
+        )}
 
         <div className="absolute top-3 right-3">
           <span className={`px-2 py-1 text-[10px] uppercase tracking-wider backdrop-blur-md ${isInStock ? "bg-black/60 text-white" : "bg-black/80 text-amber-200"}`}>
