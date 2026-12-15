@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Heart, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 interface ProductCardProps {
