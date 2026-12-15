@@ -19,7 +19,7 @@ export function getFlipkartProductUrl(sku?: string): string | undefined {
 
   try {
     const parsed = new URL(url);
-    return parsed.protocol === "https:" && parsed.hostname.endsWith("flipkart.com")
+    return parsed.protocol === "https:" && (parsed.hostname === "flipkart.com" || parsed.hostname.endsWith(".flipkart.com"))
       ? parsed.toString()
       : undefined;
   } catch {
