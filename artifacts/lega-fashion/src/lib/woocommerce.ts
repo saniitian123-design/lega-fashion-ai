@@ -18,7 +18,10 @@ export type WooCommerceProduct = {
 };
 
 const configuredStoreApi = import.meta.env.VITE_WOOCOMMERCE_STORE_API_URL?.trim();
-const storeApiBase = (configuredStoreApi || "/wp-json/wc/store/v1").replace(/\/+$/, "");
+export const storeApiBase = (configuredStoreApi || "/wp-json/wc/store/v1").replace(/\/+$/, "");
+
+const configuredCartUrl = import.meta.env.VITE_WOOCOMMERCE_CART_URL?.trim();
+export const storeCartUrl = configuredCartUrl || "/cart/";
 
 export async function fetchStoreProducts(category?: string): Promise<WooCommerceProduct[]> {
   const params = new URLSearchParams({ per_page: "100" });
@@ -26,7 +29,6 @@ export async function fetchStoreProducts(category?: string): Promise<WooCommerce
 
   const response = await fetch(`${storeApiBase}/products?${params.toString()}`, {
     headers: { Accept: "application/json" },
-    credentials: "same-origin",
   });
 
   if (!response.ok) {
