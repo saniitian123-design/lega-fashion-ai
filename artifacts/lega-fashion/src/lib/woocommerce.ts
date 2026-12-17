@@ -24,8 +24,9 @@ const configuredCartUrl = import.meta.env.VITE_WOOCOMMERCE_CART_URL?.trim();
 export const storeCartUrl = configuredCartUrl || "/cart/";
 
 export async function fetchStoreProducts(category?: string): Promise<WooCommerceProduct[]> {
+  // The Store API category parameter uses term IDs, not slugs. Fetch the
+  // public catalogue once and filter by the returned category slug locally.
   const params = new URLSearchParams({ per_page: "100" });
-  if (category) params.set("category", category);
 
   const response = await fetch(`${storeApiBase}/products?${params.toString()}`, {
     headers: { Accept: "application/json" },
@@ -42,7 +43,15 @@ export async function fetchStoreProducts(category?: string): Promise<WooCommerce
     throw new Error("WooCommerce returned an unexpected product catalogue response.");
   }
 
-  return data as WooCommerceProduct[];
+  const products = data as WooCommerceProduct[];
+  if (!category) return products;
+
+  const requestedSlug = category.trim().toLowerCase();
+  return products.filter((product) =>
+    product.categories?.some(
+      (item) => item.slug.trim().toLowerCase() === requestedSlug,
+    ),
+  );
 }
 
 export function formatStorePrice(product: WooCommerceProduct): string {
