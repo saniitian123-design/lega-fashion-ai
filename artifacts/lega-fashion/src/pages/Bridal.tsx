@@ -1,5 +1,9 @@
 import { motion } from "framer-motion";
-import { ProductCard } from "@/components/ProductCard";
+import { StoreProductGrid } from "@/components/StoreProductGrid";
+import { Button } from "@/components/ui/button";
+
+mport { motion } from "framer-motion";
+import { StoreProductGrid } from "@/components/StoreProductGrid";
 import { Button } from "@/components/ui/button";
 
 const bridalProducts = [
@@ -40,19 +44,11 @@ export default function Bridal() {
       </section>
 
       <div className="container mx-auto px-6 py-24">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 mb-24">
-          {bridalProducts.map((product, index) => (
-            <motion.div
-              key={product.id}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: index * 0.1 }}
-            >
-              <ProductCard {...product} />
-            </motion.div>
-          ))}
-        </div>
+        <StoreProductGrid
+          title="Bridal Collection"
+          description="Discover bridal designs from the live LEGA store catalogue."
+          category="bridal"
+        />
 
         {/* Consultation Form */}
         <div className="bg-card border border-primary/20 p-10 max-w-3xl mx-auto relative overflow-hidden">
