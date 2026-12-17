@@ -52,10 +52,13 @@ export function Navbar() {
               <Sparkles className="w-5 h-5" />
             </Button>
           </Link>
-          <a href={storeCartUrl} aria-label="Open LEGA shopping cart" title="Shopping bag">
-            <Button variant="ghost" size="icon" className="text-primary hover:bg-primary/10">
-              <ShoppingBag className="w-5 h-5" />
-            </Button>
+          <a
+            href={storeCartUrl}
+            aria-label="Open LEGA shopping cart"
+            title="Shopping bag"
+            className="inline-flex h-10 w-10 items-center justify-center text-primary hover:bg-primary/10 transition-colors"
+          >
+            <ShoppingBag className="w-5 h-5" />
           </a>
           <Link href="/membership">
             <Button variant="outline" className="hidden sm:flex border-primary/50 text-primary hover:bg-primary hover:text-primary-foreground">
