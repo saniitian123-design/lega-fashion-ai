@@ -1,0 +1,17 @@
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  RewriteRule ^wp-json/ - [L]
+  RewriteRule ^wp-admin/ - [L]
+  RewriteRule ^wp-content/ - [L]
+  RewriteRule ^wp-includes/ - [L]
+
+  RewriteRule ^ index.html [L]
+</IfModule>
