@@ -58,11 +58,10 @@ Recommended preview deployment:
 8. Configure build-time environment variables:
    - `BASE_PATH=/`
    - `PORT=3000` (use Hostinger's configured build port if it provides one)
-   - `VITE_WOOCOMMERCE_STORE_API_URL=https://shop.legafashion.com/wp-json/wc/store/v1`
-   - `VITE_WOOCOMMERCE_CART_URL=https://shop.legafashion.com/cart/`
+     - `VITE_WOOCOMMERCE_CART_URL=https://shop.legafashion.com/cart/`
 9. Deploy and test the preview domain before changing the main domain.
 
-Do not set any WordPress passwords, WooCommerce REST API consumer secrets, or payment credentials as Vite variables. Vite variables are included in the browser build.
+The storefront uses a same-origin read-only product proxy at `/api/store`; no WooCommerce API secret is exposed to the browser. Do not put WordPress passwords, WooCommerce REST API consumer secrets, or payment credentials in Vite variables.
 
 ## Build locally
 
@@ -72,7 +71,7 @@ From the repository root:
 corepack enable
 corepack prepare pnpm@10.30.1 --activate
 pnpm install --filter @workspace/lega-fashion... --frozen-lockfile
-PORT=3000 BASE_PATH=/ VITE_WOOCOMMERCE_STORE_API_URL=https://shop.legafashion.com/wp-json/wc/store/v1 VITE_WOOCOMMERCE_CART_URL=https://shop.legafashion.com/cart/ pnpm run build:lega
+PORT=3000 BASE_PATH=/ VITE_WOOCOMMERCE_CART_URL=https://shop.legafashion.com/cart/ pnpm run build:lega
 pnpm run start:lega
 ```
 
@@ -99,7 +98,7 @@ Add only verified public customer-facing Flipkart URLs in `src/lib/flipkart-link
 1. Full backup of current WordPress source and current live frontend.
 2. Create and verify `shop.legafashion.com`.
 3. Create and verify `preview.legafashion.com`.
-4. Confirm Store API JSON and browser CORS.
+4. Confirm the same-origin `/api/store/products?per_page=1` proxy returns WooCommerce JSON.
 5. Add actual LEGA products, images, prices, SKUs and stock.
 6. Add verified Flipkart links.
 7. Test product listing, product page, cart, checkout, taxes, shipping, payment success/failure, order emails, cancellations and refunds.
