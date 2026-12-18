@@ -54,7 +54,6 @@ jobs:
         env:
           PORT: 4173
           BASE_PATH: /
-          VITE_WOOCOMMERCE_STORE_API_URL: https://shop.legafashion.com/wp-json/wc/store/v1
           VITE_WOOCOMMERCE_CART_URL: https://shop.legafashion.com/cart/
         run: pnpm run build
 
