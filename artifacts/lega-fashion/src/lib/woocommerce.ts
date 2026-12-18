@@ -17,8 +17,9 @@ export type WooCommerceProduct = {
   is_in_stock?: boolean;
 };
 
-const configuredStoreApi = import.meta.env.VITE_WOOCOMMERCE_STORE_API_URL?.trim();
-export const storeApiBase = (configuredStoreApi || "/wp-json/wc/store/v1").replace(/\/+$/, "");
+// Always use the same-origin Node proxy. It calls WooCommerce server-to-server
+// and avoids browser CORS restrictions between preview.legafashion.com and shop.legafashion.com.
+export const storeApiBase = "/api/store";
 
 const configuredCartUrl = import.meta.env.VITE_WOOCOMMERCE_CART_URL?.trim();
 export const storeCartUrl = configuredCartUrl || "/cart/";
