@@ -58,8 +58,8 @@ export function StoreProductGrid({ title, description, category }: StoreProductG
           <div className="mx-auto max-w-2xl border border-primary/20 bg-card p-8 text-center">
             <h2 className="font-serif text-2xl text-foreground mb-3">Our collection is being prepared</h2>
             <p className="text-sm text-muted-foreground">
-              The live WooCommerce catalogue is not responding yet. Please check that WooCommerce is
-              active and that VITE_WOOCOMMERCE_STORE_API_URL points to its Store API endpoint.
+              The LEGA product service could not return the store catalogue. Please verify that the
+              Hostinger Node.js app is running and that its same-origin /api/store proxy is deployed.
             </p>
             {error instanceof Error && (
               <p className="mt-3 text-xs text-muted-foreground">{error.message}</p>
