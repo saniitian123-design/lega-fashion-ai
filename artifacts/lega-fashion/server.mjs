@@ -57,6 +57,8 @@ async function proxyStoreApi(req, res, requestUrl) {
     const body = req.method === "HEAD" ? null : Buffer.from(await upstream.arrayBuffer());
     const headers = {
       "Content-Type": upstream.headers.get("content-type") || "application/json; charset=utf-8",
+      "X-LEGA-Node-Server": "active",
+      "X-LEGA-Store-Proxy": "active",
       "Cache-Control": "public, max-age=30, stale-while-revalidate=60",
       "X-Content-Type-Options": "nosniff",
     };
@@ -109,6 +111,22 @@ async function resolveFile(urlPath) {
 
 const server = createServer(async (req, res) => {
   const requestUrl = new URL(req.url || "/", "http://localhost");
+
+  // A tiny diagnostic route distinguishes the live Node.js process from a
+  // static SPA fallback. It intentionally returns no secrets or account data.
+  if (requestUrl.pathname === "/health") {
+    res.writeHead(200, {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      "X-LEGA-Node-Server": "active",
+    });
+    res.end(JSON.stringify({
+      status: "ok",
+      app: "lega-fashion",
+      storeProxy: "same-origin",
+    }));
+    return;
+  }
 
   if (requestUrl.pathname === "/api/store" || requestUrl.pathname.startsWith("/api/store/")) {
     await proxyStoreApi(req, res, requestUrl);
