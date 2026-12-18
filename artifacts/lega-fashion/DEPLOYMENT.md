@@ -36,7 +36,7 @@ The `preview` and `shop` subdomains are proposed targets and have not yet been c
 5. Verify the copied WordPress admin, products, media, WooCommerce configuration and SSL.
 6. Confirm the public endpoint returns JSON:
    `https://shop.legafashion.com/wp-json/wc/store/v1/products?per_page=1`
-7. Confirm the React preview at `preview.legafashion.com` can fetch this public endpoint. If the browser reports CORS errors, stop and configure the approved cross-origin access before launch; do not expose WooCommerce REST API consumer secrets in frontend code.
+7. The React preview calls its own `/api/store/products` endpoint. The Node server fetches WooCommerce server-to-server, avoiding browser CORS restrictions.
 
 If Copy Website is not available, do not click Change domain yet. Inspect the Hostinger site's domain assignment and backup first.
 
@@ -55,10 +55,11 @@ Recommended preview deployment:
    `pnpm run build:lega`
 7. Start command:
    `pnpm run start:lega`
-8. Configure build-time environment variables:
+8. Configure runtime/build environment variables:
    - `BASE_PATH=/`
-   - `PORT=3000` (use Hostinger's configured build port if it provides one)
-     - `VITE_WOOCOMMERCE_CART_URL=https://shop.legafashion.com/cart/`
+   - `PORT` should use Hostinger's injected application port (the server defaults to 3000 for local testing)
+   - `VITE_WOOCOMMERCE_CART_URL=https://shop.legafashion.com/cart/`
+   - No `VITE_WOOCOMMERCE_STORE_API_URL` is needed; catalogue requests use the same-origin `/api/store` proxy.
 9. Deploy and test the preview domain before changing the main domain.
 
 The storefront uses a same-origin read-only product proxy at `/api/store`; no WooCommerce API secret is exposed to the browser. Do not put WordPress passwords, WooCommerce REST API consumer secrets, or payment credentials in Vite variables.
