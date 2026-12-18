@@ -1,0 +1,66 @@
+name: LEGA storefront build
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "artifacts/lega-fashion/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".github/workflows/lega-build.yml"
+  push:
+    branches: [launch/lega-woocommerce-catalog]
+    paths:
+      - "artifacts/lega-fashion/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".github/workflows/lega-build.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Set up pnpm
+        run: |
+          corepack enable
+          corepack prepare pnpm@10.30.1 --activate
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Type-check LEGA
+        working-directory: artifacts/lega-fashion
+        env:
+          PORT: 4173
+          BASE_PATH: /
+          VITE_WOOCOMMERCE_CART_URL: https://shop.legafashion.com/cart/
+        run: pnpm run typecheck
+
+      - name: Build static storefront
+        working-directory: artifacts/lega-fashion
+        env:
+          PORT: 4173
+          BASE_PATH: /
+          VITE_WOOCOMMERCE_CART_URL: https://shop.legafashion.com/cart/
+        run: pnpm run build
+
+      - name: Upload Hostinger-ready static files
+        uses: actions/upload-artifact@v4
+        with:
+          name: lega-fashion-hostinger-dist
+          path: artifacts/lega-fashion/dist/public/
+          if-no-files-found: error
+          retention-days: 14
