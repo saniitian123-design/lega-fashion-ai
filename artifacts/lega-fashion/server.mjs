@@ -7,6 +7,9 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const publicRoot = path.resolve(here, "dist/public");
 const port = Number(process.env.PORT || 3000);
 
+// Keep WooCommerce server-to-server. The browser calls this same-origin proxy,
+// so the storefront does not depend on WordPress cross-origin CORS headers.
+const storeApiOrigin = "https://shop.legafashion.com/wp-json/wc/store/v1";
 const contentTypes = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
@@ -24,6 +27,57 @@ const contentTypes = {
   ".txt": "text/plain; charset=utf-8",
   ".xml": "application/xml; charset=utf-8",
 };
+
+async function proxyStoreApi(req, res, requestUrl) {
+  // This proxy is intentionally read-only. Product listing is public and
+  // does not require WooCommerce REST API keys. Cart/checkout remain on shop.
+  if (req.method !== "GET" && req.method !== "HEAD") {
+    res.writeHead(405, { Allow: "GET, HEAD" });
+    res.end(JSON.stringify({ message: "Method Not Allowed" }));
+    return;
+  }
+
+  const apiPath = requestUrl.pathname.slice("/api/store".length) || "/";
+  if (!apiPath.startsWith("/products") || apiPath.includes("..")) {
+    res.writeHead(404, { "Content-Type": "application/json; charset=utf-8" });
+    res.end(JSON.stringify({ message: "Store API route not found" }));
+    return;
+  }
+
+  const target = new URL(storeApiOrigin + apiPath);
+  target.search = requestUrl.search;
+
+  try {
+    const upstream = await fetch(target, {
+      method: req.method,
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(15000),
+    });
+
+    const body = req.method === "HEAD" ? null : Buffer.from(await upstream.arrayBuffer());
+    const headers = {
+      "Content-Type": upstream.headers.get("content-type") || "application/json; charset=utf-8",
+      "Cache-Control": "public, max-age=30, stale-while-revalidate=60",
+      "X-Content-Type-Options": "nosniff",
+    };
+    for (const name of ["link", "x-wp-total", "x-wp-totalpages"]) {
+      const value = upstream.headers.get(name);
+      if (value) headers[name] = value;
+    }
+
+    res.writeHead(upstream.status, headers);
+    res.end(body);
+  } catch (error) {
+    console.error("WooCommerce Store API proxy failed:", error);
+    res.writeHead(502, {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+    });
+    res.end(JSON.stringify({
+      message: "The LEGA store could not be reached. Please try again shortly.",
+    }));
+  }
+}
 
 async function resolveFile(urlPath) {
   let decoded;
@@ -54,13 +108,19 @@ async function resolveFile(urlPath) {
 }
 
 const server = createServer(async (req, res) => {
+  const requestUrl = new URL(req.url || "/", "http://localhost");
+
+  if (requestUrl.pathname === "/api/store" || requestUrl.pathname.startsWith("/api/store/")) {
+    await proxyStoreApi(req, res, requestUrl);
+    return;
+  }
+
   if (req.method !== "GET" && req.method !== "HEAD") {
     res.writeHead(405, { Allow: "GET, HEAD" });
     res.end("Method Not Allowed");
     return;
   }
 
-  const requestUrl = new URL(req.url || "/", "http://localhost");
   const filePath = await resolveFile(requestUrl.pathname);
   if (!filePath) {
     res.writeHead(400);
