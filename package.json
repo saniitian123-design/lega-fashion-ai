@@ -9,7 +9,8 @@
     "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --if-present run typecheck",
     "build:lega": "pnpm --filter @workspace/lega-fashion run build",
     "typecheck:lega": "pnpm --filter @workspace/lega-fashion run typecheck",
-    "start:lega": "node artifacts/lega-fashion/server.mjs"
+    "start:lega": "node artifacts/lega-fashion/server.mjs",
+    "start": "node artifacts/lega-fashion/server.mjs"
   },
   "private": true,
   "devDependencies": {
