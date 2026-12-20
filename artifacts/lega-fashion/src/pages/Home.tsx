@@ -110,7 +110,7 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
             <FeaturedCard 
               title="Dresses" 
               image="/images/dress-featured.png" 
@@ -128,6 +128,12 @@ export default function Home() {
               image="/images/bags-featured.png" 
               href="/bags"
               delay={0.4}
+            />
+            <FeaturedCard
+              title="Indian Wear"
+              image="/images/bridal-hero.png"
+              href="/indian-wear"
+              delay={0.6}
             />
           </div>
           
