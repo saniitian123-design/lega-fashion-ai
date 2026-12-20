@@ -36,9 +36,11 @@ export function Navbar() {
     >
       <div className="container mx-auto px-6 flex items-center justify-between gap-4">
         <Link href="/">
-          <span className="font-serif text-3xl font-bold tracking-widest text-primary cursor-pointer">
-            LEGA
-          </span>
+          <img
+            src="/images/lega-original-logo.webp"
+            alt="LEGA — Live Everyday With Glamour And Authenticity"
+            className="h-12 sm:h-14 w-auto max-w-[132px] object-contain cursor-pointer"
+          />
         </Link>
 
         <div className="hidden lg:flex items-center gap-6">
