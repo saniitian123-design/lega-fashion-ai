@@ -30,6 +30,7 @@ const categoryAliases: Record<string, string[]> = {
   shoes: ["shoe", "sneaker"],
   bags: ["bag", "handbag"],
   dresses: ["dress"],
+  "indian-wear": ["indian wear", "indian suit", "suit", "salwar", "ethnic"],
   bridal: ["bridal", "wedding"],
   "limited-edition": ["limited", "exclusive"],
 };
