@@ -6,6 +6,7 @@ import {
   formatStorePrice,
   productCategory,
   productImage,
+  matchesStoreCategory,
   type WooCommerceProduct,
 } from "@/lib/woocommerce";
 import { getFlipkartProductUrl } from "@/lib/flipkart-links";
@@ -43,14 +44,7 @@ export default function Collections() {
     if (!data) return [];
     if (activeFilter === "All") return data;
 
-    const selected = activeFilter.toLowerCase();
-    return data.filter((product) =>
-      product.categories?.some(
-        (category) =>
-          category.slug.toLowerCase().includes(selected) ||
-          category.name.toLowerCase().includes(selected),
-      ),
-    );
+    return data.filter((product) => matchesStoreCategory(product, activeFilter));
   }, [activeFilter, data]);
 
   return (
