@@ -24,9 +24,42 @@ export const storeApiBase = "/api/store";
 const configuredCartUrl = import.meta.env.VITE_WOOCOMMERCE_CART_URL?.trim();
 export const storeCartUrl = configuredCartUrl || "/cart/";
 
+// Match the LEGA navigation labels to the category names already present in
+// the user's WooCommerce store. This avoids creating duplicate categories.
+const categoryAliases: Record<string, string[]> = {
+  shoes: ["shoe", "sneaker"],
+  bags: ["bag", "handbag"],
+  dresses: ["dress"],
+  bridal: ["bridal", "wedding"],
+  "limited-edition": ["limited", "exclusive"],
+};
+
+export function matchesStoreCategory(
+  product: WooCommerceProduct,
+  requestedCategory?: string,
+): boolean {
+  if (!requestedCategory) return true;
+
+  const requested = requestedCategory.trim().toLowerCase();
+  const aliases = categoryAliases[requested];
+
+  return (
+    product.categories?.some((item) => {
+      const slug = item.slug.trim().toLowerCase();
+      const name = item.name.trim().toLowerCase();
+
+      if (aliases) {
+        return aliases.some((alias) => slug.includes(alias) || name.includes(alias));
+      }
+
+      return slug === requested || name === requested;
+    }) ?? false
+  );
+}
+
 export async function fetchStoreProducts(category?: string): Promise<WooCommerceProduct[]> {
-  // The Store API category parameter uses term IDs, not slugs. Fetch the
-  // public catalogue once and filter by the returned category slug locally.
+  // Fetch the public catalogue once, then match LEGA collection labels against
+  // the existing WooCommerce category slugs/names on the client.
   const params = new URLSearchParams({ per_page: "100" });
 
   const response = await fetch(`${storeApiBase}/products?${params.toString()}`, {
@@ -35,7 +68,7 @@ export async function fetchStoreProducts(category?: string): Promise<WooCommerce
 
   if (!response.ok) {
     throw new Error(
-      `The LEGA product catalogue could not be loaded (HTTP ${response.status}). Check the WooCommerce Store API URL and that WooCommerce is active.`,
+      `The LEGA product catalogue could not be loaded (HTTP ${response.status}). Check the WooCommerce Store API and confirm that WooCommerce is active.`,
     );
   }
 
@@ -45,14 +78,7 @@ export async function fetchStoreProducts(category?: string): Promise<WooCommerce
   }
 
   const products = data as WooCommerceProduct[];
-  if (!category) return products;
-
-  const requestedSlug = category.trim().toLowerCase();
-  return products.filter((product) =>
-    product.categories?.some(
-      (item) => item.slug.trim().toLowerCase() === requestedSlug,
-    ),
-  );
+  return category ? products.filter((product) => matchesStoreCategory(product, category)) : products;
 }
 
 export function formatStorePrice(product: WooCommerceProduct): string {
