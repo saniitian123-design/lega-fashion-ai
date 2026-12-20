@@ -14,11 +14,28 @@ type StoreProductGridProps = {
   category?: string;
 };
 
+function collectionArtwork(category?: string): { src: string; alt: string } {
+  switch ((category || "").toLowerCase()) {
+    case "bags":
+      return { src: "/images/bags-featured.png", alt: "LEGA featured handbag collection" };
+    case "shoes":
+      return { src: "/images/shoes-featured.png", alt: "LEGA featured footwear collection" };
+    case "dresses":
+      return { src: "/images/dress-featured.png", alt: "LEGA featured designer dresses" };
+    case "bridal":
+      return { src: "/images/bridal-hero.png", alt: "LEGA bridal collection editorial" };
+    case "limited-edition":
+      return { src: "/images/hero-bg.png", alt: "LEGA limited edition editorial" };
+    default:
+      return { src: "/images/hero-bg.png", alt: "LEGA fashion editorial" };
+  }
+}
+
 function StoreProduct({ product }: { product: WooCommerceProduct }) {
   const fallback =
-    product.categories?.some((item) => item.slug.includes("bag"))
+    product.categories?.some((item) => item.slug.toLowerCase().includes("bag") || item.name.toLowerCase().includes("handbag"))
       ? "/images/bags-featured.png"
-      : product.categories?.some((item) => item.slug.includes("shoe"))
+      : product.categories?.some((item) => item.slug.toLowerCase().includes("shoe") || item.slug.toLowerCase().includes("sneaker"))
         ? "/images/shoes-featured.png"
         : "/images/dress-featured.png";
 
@@ -39,6 +56,7 @@ function StoreProduct({ product }: { product: WooCommerceProduct }) {
 
 export function StoreProductGrid({ title, description, category }: StoreProductGridProps) {
   const { data, isLoading, isError, error } = useStoreProducts(category);
+  const artwork = collectionArtwork(category);
 
   return (
     <section className="min-h-screen bg-background pt-32 pb-24">
@@ -68,9 +86,28 @@ export function StoreProductGrid({ title, description, category }: StoreProductG
         )}
 
         {!isLoading && !isError && data?.length === 0 && (
-          <p className="py-20 text-center text-muted-foreground">
-            No published products are available in this collection yet.
-          </p>
+          <div className="mx-auto max-w-5xl">
+            <div className="grid grid-cols-1 md:grid-cols-2 overflow-hidden border border-primary/20 bg-card">
+              <div className="min-h-[320px] md:min-h-[460px] bg-black/5">
+                <img
+                  src={artwork.src}
+                  alt={artwork.alt}
+                  className="h-full w-full object-cover"
+                  loading="eager"
+                />
+              </div>
+              <div className="flex flex-col items-center justify-center p-8 md:p-12 text-center">
+                <p className="text-xs uppercase tracking-[0.28em] text-primary mb-4">LEGA Collection</p>
+                <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-4">
+                  New pieces are being curated
+                </h2>
+                <p className="text-sm leading-7 text-muted-foreground max-w-md">
+                  This collection is being prepared. Product photographs, prices and availability
+                  will appear here once the genuine LEGA items are added to our store.
+                </p>
+              </div>
+            </div>
+          </div>
         )}
 
         {!!data?.length && (
