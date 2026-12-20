@@ -10,6 +10,7 @@ const navigation = [
   { href: "/shoes", label: "Shoes" },
   { href: "/bags", label: "Bags" },
   { href: "/dresses", label: "Dresses" },
+  { href: "/indian-wear", label: "Indian Wear" },
   { href: "/bridal", label: "Bridal" },
   { href: "/limited", label: "Limited" },
   { href: "/about", label: "About" },
