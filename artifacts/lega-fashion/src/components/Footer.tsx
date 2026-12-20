@@ -48,6 +48,7 @@ export function Footer() {
             <h4 className="font-serif text-xl tracking-wider text-foreground">Collections</h4>
             <ul className="space-y-3">
               <li><FooterLink href="/dresses">Luxury Dresses</FooterLink></li>
+              <li><FooterLink href="/indian-wear">Indian Wear</FooterLink></li>
               <li><FooterLink href="/shoes">Designer Shoes</FooterLink></li>
               <li><FooterLink href="/bags">Premium Bags</FooterLink></li>
               <li><FooterLink href="/bridal">Bridal Elegance</FooterLink></li>
