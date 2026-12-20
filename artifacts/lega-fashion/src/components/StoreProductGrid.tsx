@@ -22,6 +22,8 @@ function collectionArtwork(category?: string): { src: string; alt: string } {
       return { src: "/images/shoes-featured.png", alt: "LEGA featured footwear collection" };
     case "dresses":
       return { src: "/images/dress-featured.png", alt: "LEGA featured designer dresses" };
+    case "indian-wear":
+      return { src: "/images/bridal-hero.png", alt: "LEGA Indian wear and occasionwear collection" };
     case "bridal":
       return { src: "/images/bridal-hero.png", alt: "LEGA bridal collection editorial" };
     case "limited-edition":
@@ -37,7 +39,9 @@ function StoreProduct({ product }: { product: WooCommerceProduct }) {
       ? "/images/bags-featured.png"
       : product.categories?.some((item) => item.slug.toLowerCase().includes("shoe") || item.slug.toLowerCase().includes("sneaker"))
         ? "/images/shoes-featured.png"
-        : "/images/dress-featured.png";
+        : product.categories?.some((item) => item.slug.toLowerCase().includes("indian") || item.name.toLowerCase().includes("suit"))
+          ? "/images/bridal-hero.png"
+          : "/images/dress-featured.png";
 
   return (
     <ProductCard
