@@ -16,6 +16,7 @@ import VirtualTryon from "@/pages/VirtualTryon";
 import Shoes from "@/pages/Shoes";
 import Bags from "@/pages/Bags";
 import Dresses from "@/pages/Dresses";
+import IndianWear from "@/pages/IndianWear";
 import Bridal from "@/pages/Bridal";
 import Limited from "@/pages/Limited";
 import AIStylist from "@/pages/AIStylist";
@@ -38,6 +39,7 @@ function Router() {
           <Route path="/shoes" component={Shoes} />
           <Route path="/bags" component={Bags} />
           <Route path="/dresses" component={Dresses} />
+          <Route path="/indian-wear" component={IndianWear} />
           <Route path="/bridal" component={Bridal} />
           <Route path="/limited" component={Limited} />
           <Route path="/ai-stylist" component={AIStylist} />
