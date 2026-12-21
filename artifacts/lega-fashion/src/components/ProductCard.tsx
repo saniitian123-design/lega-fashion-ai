@@ -11,6 +11,7 @@ interface ProductCardProps {
   category?: string;
   permalink?: string;
   flipkartUrl?: string;
+  flipkartLabel?: string;
   isInStock?: boolean;
   sku?: string;
 }
@@ -24,6 +25,7 @@ export function ProductCard({
   category,
   permalink,
   flipkartUrl,
+  flipkartLabel,
   isInStock = true,
   sku,
 }: ProductCardProps) {
@@ -94,7 +96,7 @@ export function ProductCard({
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 min-h-10 px-4 border border-primary/50 text-primary hover:bg-primary/10 text-[10px] tracking-widest uppercase transition-colors"
             >
-              Buy on Flipkart <ExternalLink className="w-3.5 h-3.5" />
+              {flipkartLabel || "Find on Flipkart"} <ExternalLink className="w-3.5 h-3.5" />
             </a>
           )}
 

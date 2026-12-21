@@ -6,7 +6,7 @@ import {
   productImage,
   type WooCommerceProduct,
 } from "@/lib/woocommerce";
-import { getFlipkartProductUrl } from "@/lib/flipkart-links";
+import { getFlipkartProductButtonLabel, getFlipkartProductUrl } from "@/lib/flipkart-links";
 
 type StoreProductGridProps = {
   title: string;
@@ -51,7 +51,8 @@ function StoreProduct({ product }: { product: WooCommerceProduct }) {
       price={formatStorePrice(product)}
       category={productCategory(product)}
       permalink={product.permalink}
-      flipkartUrl={getFlipkartProductUrl(product.sku)}
+      flipkartUrl={getFlipkartProductUrl(product.sku, product.name)}
+      flipkartLabel={getFlipkartProductButtonLabel(product.sku)}
       isInStock={product.is_in_stock !== false}
       sku={product.sku}
     />

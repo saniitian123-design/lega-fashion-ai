@@ -64,9 +64,9 @@ export default function Home() {
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-black/60 z-10" />
           <img 
-            src="/images/hero-bg.png" 
-            alt="LEGA Fashion Luxury" 
-            className="w-full h-full object-cover opacity-60"
+            src="/images/lega-model-1.webp" 
+            alt="LEGA model wearing a floral dress" 
+            className="w-full h-full object-cover object-[center_20%] opacity-60"
           />
         </div>
         <GoldParticles />
