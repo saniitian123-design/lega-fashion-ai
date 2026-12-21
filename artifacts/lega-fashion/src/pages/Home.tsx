@@ -19,6 +19,44 @@ export default function Home() {
     "AI Innovation", "Personalization", "Elegance", "Timeless Design"
   ];
 
+  const modelStories = [
+    {
+      image: "/images/lega-model-1.webp",
+      alt: "LEGA floral dress editorial",
+      title: "The Floral Edit",
+      description: "Soft florals and effortless elegance",
+      href: "/dresses",
+    },
+    {
+      image: "/images/lega-model-2.webp",
+      alt: "LEGA city styling campaign",
+      title: "City Chic",
+      description: "A little glamour in every day",
+      href: "/collections",
+    },
+    {
+      image: "/images/lega-model-3.webp",
+      alt: "LEGA outdoor styling in pale blue",
+      title: "The Garden Edit",
+      description: "Fresh looks with a relaxed spirit",
+      href: "/dresses",
+    },
+    {
+      image: "/images/lega-model-4.webp",
+      alt: "LEGA light occasionwear editorial",
+      title: "Evening Ease",
+      description: "Warm tones for graceful moments",
+      href: "/collections",
+    },
+    {
+      image: "/images/lega-model-5.webp",
+      alt: "LEGA outdoor casual styling",
+      title: "Casual Signature",
+      description: "Easy style, the LEGA way",
+      href: "/collections",
+    },
+  ];
+
   return (
     <div className="min-h-screen bg-background">
       {/* Hero Section */}
@@ -147,6 +185,64 @@ export default function Home() {
         </div>
       </section>
 
+      {/* LEGA Model Lookbook */}
+      <section className="py-24 md:py-28 bg-card/30 border-y border-primary/10">
+        <div className="container mx-auto px-6">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+            <div>
+              <span className="block text-primary text-xs uppercase tracking-[0.28em] mb-4">
+                The LEGA Lookbook
+              </span>
+              <h2 className="font-serif text-4xl md:text-5xl text-foreground mb-4">
+                Style in Every Moment
+              </h2>
+              <p className="text-muted-foreground max-w-2xl leading-relaxed">
+                Discover the LEGA mood — from everyday florals and relaxed outdoor looks
+                to graceful occasion styling.
+              </p>
+            </div>
+            <Link href="/collections">
+              <Button variant="outline" className="border-primary/50 text-primary hover:bg-primary/10 tracking-widest uppercase text-xs h-12 rounded-none">
+                Explore Collections <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-4 md:gap-6">
+            {modelStories.map((story, index) => (
+              <motion.div
+                key={story.image}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.55, delay: index * 0.06 }}
+              >
+                <Link href={story.href}>
+                  <div className="group h-full overflow-hidden border border-primary/15 bg-background hover:border-primary/50 transition-colors cursor-pointer">
+                    <div className="aspect-[4/5] overflow-hidden bg-secondary">
+                      <img
+                        src={story.image}
+                        alt={story.alt}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="p-4 md:p-5">
+                      <h3 className="font-serif text-lg md:text-xl text-foreground group-hover:text-primary transition-colors">
+                        {story.title}
+                      </h3>
+                      <p className="mt-2 text-xs md:text-sm text-muted-foreground leading-relaxed">
+                        {story.description}
+                      </p>
+                    </div>
+                  </div>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* AI Studio Teaser */}
       <section className="py-32 relative border-y border-primary/10 bg-secondary/30">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.05),transparent_50%)] pointer-events-none" />
@@ -209,32 +305,7 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Social Wall */}
-      <section className="py-32 container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="font-serif text-4xl text-foreground mb-4">The LEGA Community</h2>
-          <p className="text-muted-foreground tracking-widest uppercase text-sm">@legafashion__</p>
-        </div>
-        
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-          {[1, 2, 3, 4, 5, 6].map((i) => (
-            <motion.div 
-              key={i}
-              whileHover={{ scale: 1.05, zIndex: 10 }}
-              className="aspect-square bg-secondary/50 relative overflow-hidden group cursor-pointer border border-primary/10"
-            >
-              <img 
-                src={`/images/social-${i}.png`} 
-                alt={`Social ${i}`}
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-70 group-hover:opacity-100"
-              />
-              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                <span className="text-primary tracking-widest uppercase text-[10px]">View</span>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </section>
+
     </div>
   );
 }
