@@ -173,7 +173,7 @@ async function proxyWooAdmin(req, res, requestUrl) {
       sendJson(res, 400, { message: "Product images must use valid HTTPS URLs." });
       return;
     }
-    if (body.status && !["draft", "publish"].includes(body.status)) {
+    if (body.status && !["draft", "publish", "private"].includes(body.status)) {
       sendJson(res, 400, { message: "Product status must be draft or publish." });
       return;
     }
