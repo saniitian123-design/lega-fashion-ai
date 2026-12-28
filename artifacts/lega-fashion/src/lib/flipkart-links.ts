@@ -7,7 +7,7 @@
  */
 export const flipkartLinksBySku: Record<string, string> = {};
 
-export function getFlipkartProductUrl(sku?: string): string | undefined {
+export function getFlipkartProductUrl(sku?: string, _productName?: string): string | undefined {
   if (!sku) return undefined;
   const directUrl = flipkartLinksBySku[sku.trim()];
   if (!directUrl) return undefined;
@@ -28,6 +28,6 @@ export function getFlipkartProductUrl(sku?: string): string | undefined {
   return undefined;
 }
 
-export function getFlipkartProductButtonLabel(): string {
+export function getFlipkartProductButtonLabel(_sku?: string): string {
   return "Buy on Flipkart";
 }
