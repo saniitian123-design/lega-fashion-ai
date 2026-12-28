@@ -1,0 +1,193 @@
+openapi: 3.1.0
+info:
+  title: LEGA Fashion Product Manager
+  version: 1.0.0
+  description: Private ChatGPT Actions API for managing LEGA WooCommerce products. Only SKUs beginning LEGA- can be managed. New products default to draft. Delete moves products to WooCommerce trash and is never permanent.
+servers:
+  - url: https://preview.legafashion.com
+    description: LEGA Node backend host. Change this only if the Node backend is deployed on another HTTPS hostname.
+security:
+  - BearerAuth: []
+paths:
+  /api/chatgpt/products:
+    get:
+      operationId: listLegaProducts
+      summary: List LEGA products
+      description: Lists products with SKUs beginning LEGA-. Use this before updating or deleting a product.
+      parameters:
+        - name: search
+          in: query
+          required: false
+          schema: { type: string }
+        - name: per_page
+          in: query
+          required: false
+          schema: { type: integer, minimum: 1, maximum: 100, default: 100 }
+      responses:
+        '200':
+          description: LEGA product list
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Product' }
+    post:
+      operationId: addLegaProduct
+      summary: Add a LEGA product
+      description: Creates a WooCommerce product. New products default to draft and out of stock. Always call listLegaCategories first to obtain category_id. Require a unique SKU beginning LEGA-.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, sku, regular_price, category_id]
+              properties:
+                name: { type: string, maxLength: 180 }
+                sku: { type: string, pattern: '^LEGA-' }
+                regular_price: { type: string, description: "INR price, e.g. 2499.00" }
+                category_id: { type: integer, minimum: 1 }
+                description: { type: string }
+                short_description: { type: string }
+                stock_quantity: { type: integer, minimum: 0 }
+                status: { type: string, enum: [draft, publish], default: draft }
+                images:
+                  type: array
+                  items:
+                    type: object
+                    required: [src]
+                    properties:
+                      src: { type: string, format: uri }
+                      alt: { type: string }
+      responses:
+        '201':
+          description: Product created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Product' }
+        '400': { description: Validation error }
+  /api/chatgpt/categories:
+    get:
+      operationId: listLegaCategories
+      summary: List WooCommerce product categories
+      description: Call this before creating a product so the correct category ID can be selected.
+      responses:
+        '200':
+          description: Categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id: { type: integer }
+                    name: { type: string }
+                    slug: { type: string }
+  /api/chatgpt/products/{id}:
+    get:
+      operationId: getLegaProduct
+      summary: Get one LEGA product
+      parameters:
+        - $ref: '#/components/parameters/ProductId'
+      responses:
+        '200':
+          description: Product details
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Product' }
+        '404': { description: Product not found or not a LEGA SKU }
+    patch:
+      operationId: updateLegaProduct
+      summary: Update a LEGA product
+      description: Updates product fields. Only products with an existing LEGA- SKU can be updated. Use product ID from listLegaProducts.
+      parameters:
+        - $ref: '#/components/parameters/ProductId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string, maxLength: 180 }
+                sku: { type: string, pattern: '^LEGA-' }
+                regular_price: { type: string, description: "INR price, e.g. 3499.00" }
+                description: { type: string }
+                short_description: { type: string }
+                stock_quantity: { type: integer, minimum: 0 }
+                status: { type: string, enum: [draft, publish, private] }
+                images:
+                  type: array
+                  items:
+                    type: object
+                    required: [src]
+                    properties:
+                      src: { type: string, format: uri }
+                      alt: { type: string }
+      responses:
+        '200':
+          description: Product updated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Product' }
+        '404': { description: Product not found or not a LEGA SKU }
+    delete:
+      operationId: removeLegaProduct
+      summary: Move a LEGA product to trash
+      description: This is reversible WooCommerce trash, not permanent deletion. Only call after the user explicitly confirms the exact product and SKU.
+      parameters:
+        - $ref: '#/components/parameters/ProductId'
+        - name: confirm
+          in: query
+          required: true
+          description: Must be true after explicit user confirmation.
+          schema: { type: boolean, enum: [true] }
+      responses:
+        '200':
+          description: Product moved to trash
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Product' }
+        '400': { description: Confirmation missing }
+        '404': { description: Product not found or not a LEGA SKU }
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: LEGA ChatGPT Action token
+  parameters:
+    ProductId:
+      name: id
+      in: path
+      required: true
+      schema: { type: integer, minimum: 1 }
+  schemas:
+    Product:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        sku: { type: string }
+        status: { type: string }
+        regular_price: { type: string }
+        price: { type: string }
+        stock_status: { type: string }
+        stock_quantity: { type: [integer, 'null'] }
+        permalink: { type: string, format: uri }
+        images:
+          type: array
+          items:
+            type: object
+            properties:
+              src: { type: string, format: uri }
+              alt: { type: string }
+        categories:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: integer }
+              name: { type: string }
+              slug: { type: string }
