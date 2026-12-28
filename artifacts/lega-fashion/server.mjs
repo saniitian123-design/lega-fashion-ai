@@ -286,7 +286,7 @@ const server = createServer(async (req, res) => {
   const requestUrl = new URL(req.url || "/", "http://localhost");
   try {
     if (requestUrl.pathname === "/health" && ["GET", "HEAD"].includes(req.method)) {
-      sendJson(res, 200, { status: "ok", app: "lega-fashion", storeProxy: "same-origin", adminProxy: "available", chatgptActions: "available" });
+      sendJson(res, 200, { status: "ok", app: "lega-fashion", storeProxy: "same-origin", adminProxy: "available", chatgptActions: Boolean(process.env.LEGA_CHATGPT_ACTION_TOKEN && process.env.WC_CONSUMER_KEY && process.env.WC_CONSUMER_SECRET) });
       return;
     }
     if (requestUrl.pathname === "/api/payment-config" && req.method === "GET") {
