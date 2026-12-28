@@ -28,25 +28,11 @@ export default function Home() {
       href: "/dresses",
     },
     {
-      image: "/images/lega-model-2.webp",
-      alt: "LEGA city styling campaign",
-      title: "City Chic",
-      description: "A little glamour in every day",
-      href: "/collections",
-    },
-    {
       image: "/images/lega-model-3.webp",
       alt: "LEGA outdoor styling in pale blue",
       title: "The Garden Edit",
       description: "Fresh looks with a relaxed spirit",
       href: "/dresses",
-    },
-    {
-      image: "/images/lega-model-4.webp",
-      alt: "LEGA light occasionwear editorial",
-      title: "Evening Ease",
-      description: "Warm tones for graceful moments",
-      href: "/collections",
     },
     {
       image: "/images/lega-model-5.webp",
