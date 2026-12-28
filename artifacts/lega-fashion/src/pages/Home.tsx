@@ -26,9 +26,9 @@ const collections = [
 ];
 
 const benefits = [
-  { icon: ShieldCheck, title: "Shop with confidence", detail: "Secure LEGA checkout" },
-  { icon: PackageCheck, title: "Order updates", detail: "Track your purchase" },
-  { icon: CreditCard, title: "Flexible payment", detail: "Available options at checkout" },
+  { icon: ShieldCheck, title: "Shop directly with LEGA", detail: "Product pages and checkout" },
+  { icon: PackageCheck, title: "Purchase assistance", detail: "Help with your order" },
+  { icon: CreditCard, title: "Payment options", detail: "Shown during checkout" },
   { icon: Headphones, title: "Personal assistance", detail: "care@legafashion.com" },
 ];
 
