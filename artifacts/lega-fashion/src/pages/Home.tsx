@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Sparkles, ShoppingBag,
-  Footprints, Shirt, Gem, MoveUpRight, Play, Plus, Minus,
+  Footprints, Shirt, Gem, Plus, Minus,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/ProductCard";
