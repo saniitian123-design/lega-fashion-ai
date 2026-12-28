@@ -1,4 +1,4 @@
-import { Switch, Route, Router as WouterRouter } from "wouter";
+import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -28,9 +28,12 @@ import AdminCatalog from "@/pages/AdminCatalog";
 const queryClient = new QueryClient();
 
 function Router() {
+  const [location] = useLocation();
+  const isPrivateCatalogue = location === "/admin/catalog";
+
   return (
     <div className="flex flex-col min-h-[100dvh]">
-      <Navbar />
+      {!isPrivateCatalogue && <Navbar />}
       <main className="flex-1">
         <Switch>
           <Route path="/" component={Home} />
@@ -51,9 +54,9 @@ function Router() {
           <Route component={NotFound} />
         </Switch>
       </main>
-      <Footer />
-      <FloatingAI />
-      <LuxuryCursor />
+      {!isPrivateCatalogue && <Footer />}
+      {!isPrivateCatalogue && <FloatingAI />}
+      {!isPrivateCatalogue && <LuxuryCursor />
     </div>
   );
 }
