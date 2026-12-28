@@ -53,7 +53,7 @@ async function readJsonBody(req) {
 
 function adminIsAuthorized(req) {
   const expected = process.env.LEGA_ADMIN_TOKEN || "";
-  const supplied = req.headers["x-lega-admin-token"] || "";
+  const authHeader = req.headers.authorization || "";\n  const bearer = typeof authHeader === "string" && authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";\n  const supplied = req.headers["x-lega-admin-token"] || bearer;
   if (!expected || typeof supplied !== "string") return false;
   const expectedBytes = Buffer.from(expected);
   const suppliedBytes = Buffer.from(supplied);
@@ -128,7 +128,7 @@ async function proxyWooAdmin(req, res, requestUrl) {
     return;
   }
 
-  const route = requestUrl.pathname.slice("/api/admin".length);
+  const chatgptMode = requestUrl.pathname === "/api/chatgpt" || requestUrl.pathname.startsWith("/api/chatgpt/");\n  const route = requestUrl.pathname.slice(chatgptMode ? "/api/chatgpt".length : "/api/admin".length);
   let upstreamPath = "";
   let method = req.method;
   let body;
@@ -191,7 +191,7 @@ async function proxyWooAdmin(req, res, requestUrl) {
     target.searchParams.set("per_page", "100");
     target.searchParams.set("hide_empty", "false");
   }
-  if (method === "DELETE") target.searchParams.set("force", "true");
+  if (method === "DELETE" && !chatgptMode) target.searchParams.set("force", "false");
 
   try {
     const upstream = await fetch(target, {
@@ -251,7 +251,7 @@ const server = createServer(async (req, res) => {
       return;
     }
 
-    if (requestUrl.pathname === "/api/admin" || requestUrl.pathname.startsWith("/api/admin/")) {
+    if (requestUrl.pathname === "/api/admin" || requestUrl.pathname.startsWith("/api/admin/") || requestUrl.pathname === "/api/chatgpt" || requestUrl.pathname.startsWith("/api/chatgpt/")) {
       await proxyWooAdmin(req, res, requestUrl);
       return;
     }
