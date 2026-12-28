@@ -47,4 +47,4 @@ Use a unique random token for `LEGA_CHATGPT_ACTION_TOKEN`. Keep it private. Do n
 
 ## Deployment note
 
-The static storefront build is not enough to run these Actions. The Node server in `server.mjs` must be deployed as a running HTTPS Node.js application on the Action server hostname, with the environment variables above. Verify `/health` returns `chatgptActions: available` and test the API before connecting the GPT.
+The static storefront build is not enough to run these Actions. The Node server in `server.mjs` must be deployed as a running HTTPS Node.js application on the Action server hostname, with the environment variables above. Verify `/health` returns `chatgptActions: true` after the token and WooCommerce credentials are configured, then test the API before connecting the GPT.
