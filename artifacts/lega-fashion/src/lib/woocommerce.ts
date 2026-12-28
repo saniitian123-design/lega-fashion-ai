@@ -35,7 +35,7 @@ const categoryAliases: Record<string, string[]> = {
   "limited-edition": ["limited", "exclusive"],
 };
 
-export function matchesStoreCategory(
+export function isApprovedLegaProduct(product: WooCommerceProduct): boolean {\n  // Only publish products explicitly identified with a LEGA SKU. This keeps\n  // the nine legacy/demo WooCommerce records out of the public storefront.\n  return Boolean(product.sku?.trim().toUpperCase().startsWith("LEGA-"));\n}\n\nexport function matchesStoreCategory(
   product: WooCommerceProduct,
   requestedCategory?: string,
 ): boolean {
