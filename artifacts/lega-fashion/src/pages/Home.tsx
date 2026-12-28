@@ -1,371 +1,220 @@
 import { useEffect } from "react";
 import { Link } from "wouter";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { ChevronDown, ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  Sparkles,
+  ShoppingBag,
+  Footprints,
+  Shirt,
+  Gem,
+  ShieldCheck,
+  PackageCheck,
+  Headphones,
+  CreditCard,
+  WandSparkles,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { GoldParticles } from "@/components/GoldParticles";
 
-export default function Home() {
-  const { scrollYProgress } = useScroll();
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+const collections = [
+  { title: "Bags", subtitle: "Statement pieces", image: "/images/bags-featured.png", href: "/bags", icon: ShoppingBag },
+  { title: "Shoes", subtitle: "Distinctive steps", image: "/images/shoes-featured.png", href: "/shoes", icon: Footprints },
+  { title: "Dresses", subtitle: "The modern edit", image: "/images/dress-featured.png", href: "/dresses", icon: Shirt },
+  { title: "Indian Wear", subtitle: "Occasion dressing", image: "/images/bridal-hero.png", href: "/indian-wear", icon: Gem },
+  { title: "Bridal", subtitle: "Made for your moment", image: "/images/bridal-hero.png", href: "/bridal", icon: Sparkles },
+];
 
+const benefits = [
+  { icon: ShieldCheck, title: "Shop with confidence", detail: "Secure LEGA checkout" },
+  { icon: PackageCheck, title: "Order updates", detail: "Track your purchase" },
+  { icon: CreditCard, title: "Flexible payment", detail: "Available options at checkout" },
+  { icon: Headphones, title: "Personal assistance", detail: "care@legafashion.com" },
+];
+
+export default function Home() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const marqueeValues = [
-    "Luxury", "Authenticity", "Confidence", "Premium Craftsmanship", 
-    "AI Innovation", "Personalization", "Elegance", "Timeless Design"
-  ];
-
-  const modelStories = [
-    {
-      image: "/images/lega-model-1.webp",
-      alt: "LEGA floral dress editorial",
-      title: "The Floral Edit",
-      description: "Soft florals and effortless elegance",
-      href: "/dresses",
-    },
-    {
-      image: "/images/lega-model-3.webp",
-      alt: "LEGA outdoor styling in pale blue",
-      title: "The Garden Edit",
-      description: "Fresh looks with a relaxed spirit",
-      href: "/dresses",
-    },
-    {
-      image: "/images/lega-model-5.webp",
-      alt: "LEGA outdoor casual styling",
-      title: "Casual Signature",
-      description: "Easy style, the LEGA way",
-      href: "/collections",
-    },
-  ];
-
   return (
-    <div className="min-h-screen bg-background">
-      {/* LEGA Editorial Hero — model portrait is the primary visual */}
-      <section className="relative min-h-screen w-full overflow-hidden bg-[#080706] pt-24">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="grid min-h-[78vh] grid-cols-1 overflow-hidden border border-primary/20 lg:grid-cols-2">
-            <motion.div
-              initial={{ opacity: 0, scale: 1.03 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1.1, ease: "easeOut" }}
-              className="relative min-h-[62vh] overflow-hidden bg-secondary lg:min-h-[78vh]"
-            >
-              <img
-                src="/images/lega-model-1.webp"
-                alt="LEGA fashion model wearing a floral dress"
-                className="absolute inset-0 h-full w-full object-cover object-[center_24%] [image-rendering:auto]"
-                fetchPriority="high"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10" />
-              <div className="absolute bottom-6 left-6 z-10">
-                <span className="text-[10px] uppercase tracking-[0.32em] text-white/90">
-                  The LEGA Woman
-                </span>
-              </div>
-            </motion.div>
-
-            <div className="relative flex flex-col items-center justify-center px-7 py-16 text-center md:px-14 lg:px-16">
-              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.12),transparent_58%)]" />
-              <GoldParticles />
-              <div className="relative z-10 flex max-w-xl flex-col items-center">
-                <span className="mb-5 text-[10px] uppercase tracking-[0.34em] text-primary">
-                  Fashion that defines you
-                </span>
-                <motion.h1
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 1, ease: "easeOut" }}
-                  className="mb-5 font-serif text-6xl font-bold tracking-[0.12em] text-primary md:text-8xl"
-                  style={{ textShadow: "0 0 36px rgba(212, 175, 55, 0.28)" }}
-                >
-                  LEGA
-                </motion.h1>
-                <motion.p
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.9, delay: 0.2 }}
-                  className="mb-5 font-serif text-xl italic leading-relaxed text-foreground md:text-2xl"
-                >
-                  Live Everyday With Glamour And Authenticity
-                </motion.p>
-                <p className="mb-10 text-xs uppercase tracking-[0.28em] text-muted-foreground">
-                  Bags · Shoes · Dresses · Indian Wear
-                </p>
-                <motion.div
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.9, delay: 0.45 }}
-                  className="flex w-full flex-col justify-center gap-4 sm:flex-row"
-                >
-                  <Link href="/collections">
-                    <Button size="lg" className="h-14 w-full rounded-none bg-primary px-8 text-xs tracking-[0.16em] text-primary-foreground hover:bg-primary/90 sm:w-auto">
-                      Enter The LEGA World
-                    </Button>
-                  </Link>
-                  <Link href="/studio">
-                    <Button variant="outline" size="lg" className="h-14 w-full rounded-none border-primary px-8 text-xs tracking-[0.16em] text-primary hover:bg-primary/10 sm:w-auto">
-                      Design Your Style With AI
-                    </Button>
-                  </Link>
-                </motion.div>
-              </div>
-            </div>
-          </div>
-          <div className="grid grid-cols-2 gap-px border-x border-b border-primary/15 bg-primary/15 sm:grid-cols-4">
-            <div className="bg-[#0a0908] px-3 py-5 text-center">
-              <span className="block font-serif text-lg text-primary">Bags</span>
-              <span className="mt-1 block text-[9px] uppercase tracking-[0.18em] text-muted-foreground">Statement pieces</span>
-            </div>
-            <div className="bg-[#0a0908] px-3 py-5 text-center">
-              <span className="block font-serif text-lg text-primary">Shoes</span>
-              <span className="mt-1 block text-[9px] uppercase tracking-[0.18em] text-muted-foreground">Distinctive steps</span>
-            </div>
-            <div className="bg-[#0a0908] px-3 py-5 text-center">
-              <span className="block font-serif text-lg text-primary">Dresses</span>
-              <span className="mt-1 block text-[9px] uppercase tracking-[0.18em] text-muted-foreground">The modern edit</span>
-            </div>
-            <div className="bg-[#0a0908] px-3 py-5 text-center">
-              <span className="block font-serif text-lg text-primary">Indian Wear</span>
-              <span className="mt-1 block text-[9px] uppercase tracking-[0.18em] text-muted-foreground">Occasion dressing</span>
-            </div>
-          </div>
-          <div className="py-7 text-center">
-            <span className="text-[10px] uppercase tracking-[0.34em] text-primary/65">
-              Discover the LEGA collection
-            </span>
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Collections */}
-      <section className="py-32 relative overflow-hidden bg-background">
-        <div className="container mx-auto px-6">
-          <div className="flex justify-between items-end mb-16">
-            <div>
-              <h2 className="font-serif text-4xl md:text-5xl text-foreground mb-4">Curated Elegance</h2>
-              <p className="text-muted-foreground max-w-lg">Discover pieces crafted with precision, designed to elevate your everyday authenticity.</p>
-            </div>
-            <Link href="/collections">
-              <Button variant="ghost" className="text-primary hover:bg-primary/10 hidden md:flex items-center gap-2 tracking-widest uppercase text-xs">
-                View All <ArrowRight className="w-4 h-4" />
-              </Button>
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
-            <FeaturedCard 
-              title="Dresses" 
-              image="/images/dress-featured.png" 
-              href="/dresses"
-              delay={0}
+    <div className="min-h-screen overflow-hidden bg-[#080706] text-[#f4eee1]">
+      <section className="relative px-4 pb-8 pt-28 sm:px-6 lg:pt-32">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_76%_38%,rgba(194,153,65,0.13),transparent_38%)]" />
+        <div className="relative mx-auto grid max-w-[1440px] overflow-hidden border border-[#b99542]/30 bg-[#0d0b09] lg:min-h-[660px] lg:grid-cols-[1.03fr_0.97fr]">
+          <motion.div
+            initial={{ opacity: 0, scale: 1.035 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.1, ease: "easeOut" }}
+            className="relative min-h-[470px] overflow-hidden bg-[#17130f] sm:min-h-[580px] lg:min-h-[660px]"
+          >
+            <img
+              src="/images/lega-model-1.webp"
+              alt="The LEGA woman — editorial fashion portrait"
+              className="absolute inset-0 h-full w-full object-cover object-[center_22%]"
+              fetchPriority="high"
+              decoding="async"
             />
-            <FeaturedCard 
-              title="Shoes" 
-              image="/images/shoes-featured.png" 
-              href="/shoes"
-              delay={0.2}
-            />
-            <FeaturedCard 
-              title="Bags" 
-              image="/images/bags-featured.png" 
-              href="/bags"
-              delay={0.4}
-            />
-            <FeaturedCard
-              title="Indian Wear"
-              image="/images/bridal-hero.png"
-              href="/indian-wear"
-              delay={0.6}
-            />
-          </div>
-          
-          <div className="mt-8 flex justify-center md:hidden">
-            <Link href="/collections">
-              <Button variant="outline" className="border-primary/50 text-primary w-full tracking-widest uppercase text-xs h-12 rounded-none">
-                View All Collections
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* LEGA Model Lookbook */}
-      <section className="py-24 md:py-28 bg-card/30 border-y border-primary/10">
-        <div className="container mx-auto px-6">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
-            <div>
-              <span className="block text-primary text-xs uppercase tracking-[0.28em] mb-4">
-                The LEGA Lookbook
-              </span>
-              <h2 className="font-serif text-4xl md:text-5xl text-foreground mb-4">
-                Style in Every Moment
-              </h2>
-              <p className="text-muted-foreground max-w-2xl leading-relaxed">
-                Discover the LEGA mood — from everyday florals and relaxed outdoor looks
-                to graceful occasion styling.
-              </p>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10" />
+            <div className="absolute bottom-7 left-7">
+              <span className="text-[10px] uppercase tracking-[0.36em] text-white/90">The LEGA Woman</span>
+              <p className="mt-2 font-serif text-2xl text-white">Elegance, without effort.</p>
             </div>
-            <Link href="/collections">
-              <Button variant="outline" className="border-primary/50 text-primary hover:bg-primary/10 tracking-widest uppercase text-xs h-12 rounded-none">
-                Explore Collections <ArrowRight className="w-4 h-4 ml-2" />
-              </Button>
-            </Link>
-          </div>
+            <div className="absolute left-6 top-6 border border-white/35 bg-black/20 px-3 py-2 backdrop-blur-sm">
+              <span className="text-[9px] uppercase tracking-[0.28em] text-white">The new editorial</span>
+            </div>
+          </motion.div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-4 md:gap-6">
-            {modelStories.map((story, index) => (
-              <motion.div
-                key={story.image}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.55, delay: index * 0.06 }}
+          <div className="relative flex flex-col justify-center px-6 py-12 sm:px-10 lg:px-12 xl:px-16">
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.11),transparent_62%)]" />
+            <GoldParticles />
+            <div className="relative z-10">
+              <p className="mb-4 text-center text-[10px] uppercase tracking-[0.38em] text-[#d8b65f]">Fashion that defines you</p>
+              <motion.h1
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.85 }}
+                className="text-center font-serif text-6xl font-semibold tracking-[0.14em] text-[#d8b65f] sm:text-7xl xl:text-8xl"
+                style={{ textShadow: "0 0 34px rgba(212,175,55,.22)" }}
               >
-                <Link href={story.href}>
-                  <div className="group h-full overflow-hidden border border-primary/15 bg-background hover:border-primary/50 transition-colors cursor-pointer">
-                    <div className="aspect-[4/5] overflow-hidden bg-secondary">
-                      <img
-                        src={story.image}
-                        alt={story.alt}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
-                    </div>
-                    <div className="p-4 md:p-5">
-                      <h3 className="font-serif text-lg md:text-xl text-foreground group-hover:text-primary transition-colors">
-                        {story.title}
-                      </h3>
-                      <p className="mt-2 text-xs md:text-sm text-muted-foreground leading-relaxed">
-                        {story.description}
-                      </p>
+                LEGA
+              </motion.h1>
+              <p className="mt-3 text-center font-serif text-lg italic leading-relaxed text-[#f3ead8] sm:text-xl">
+                Live Everyday With Glamour And Authenticity
+              </p>
+              <div className="mx-auto my-7 h-px w-16 bg-[#b99542]/70" />
+              <p className="text-center text-[10px] uppercase tracking-[0.32em] text-[#b9ad98]">
+                Bags · Shoes · Dresses · Indian Wear · Bridal
+              </p>
+              <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+                <Link href="/collections">
+                  <Button size="lg" className="h-12 w-full rounded-none bg-[#c9a64a] px-7 text-[10px] font-semibold uppercase tracking-[0.2em] text-black hover:bg-[#e1c46e] sm:w-auto">
+                    Enter The LEGA World <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </Link>
+                <Link href="/studio">
+                  <Button variant="outline" size="lg" className="h-12 w-full rounded-none border-[#b99542]/70 bg-transparent px-7 text-[10px] uppercase tracking-[0.18em] text-[#e4c878] hover:bg-[#b99542]/10 sm:w-auto">
+                    <WandSparkles className="mr-2 h-4 w-4" /> Design With AI
+                  </Button>
+                </Link>
+              </div>
+
+              <div className="mt-10 border border-[#b99542]/30 bg-black/35 p-4 sm:p-5">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2">
+                    <span className="flex h-8 w-8 items-center justify-center border border-[#b99542]/50 text-[#d8b65f]"><Sparkles className="h-4 w-4" /></span>
+                    <div>
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#e7cc82]">LEGA Product Manager</p>
+                      <p className="mt-1 text-[10px] text-white/45">Private chat-based catalogue control</p>
                     </div>
                   </div>
+                  <span className="border border-[#b99542]/40 px-2 py-1 text-[8px] uppercase tracking-[0.16em] text-[#d8b65f]">Beta</span>
+                </div>
+                <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+                  <div className="border border-white/10 bg-white/[0.035] px-2 py-3">
+                    <ShoppingBag className="mx-auto mb-2 h-4 w-4 text-[#d8b65f]" />
+                    <span className="text-[9px] uppercase tracking-wider text-white/70">Add product</span>
+                  </div>
+                  <div className="border border-white/10 bg-white/[0.035] px-2 py-3">
+                    <CreditCard className="mx-auto mb-2 h-4 w-4 text-[#d8b65f]" />
+                    <span className="text-[9px] uppercase tracking-wider text-white/70">Update price</span>
+                  </div>
+                  <div className="border border-white/10 bg-white/[0.035] px-2 py-3">
+                    <PackageCheck className="mx-auto mb-2 h-4 w-4 text-[#d8b65f]" />
+                    <span className="text-[9px] uppercase tracking-wider text-white/70">Manage stock</span>
+                  </div>
+                </div>
+                <p className="mt-3 text-[10px] leading-5 text-white/45">
+                  Add new products, change prices, manage stock or remove catalogue entries from one private workspace.
+                </p>
+                <Link href="/admin/catalog">
+                  <Button variant="outline" className="mt-3 h-10 w-full rounded-none border-[#b99542]/60 text-[9px] uppercase tracking-[0.18em] text-[#e3c56d] hover:bg-[#b99542]/10">
+                    Open Product Manager <ArrowRight className="ml-2 h-3.5 w-3.5" />
+                  </Button>
                 </Link>
-              </motion.div>
-            ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* AI Studio Teaser */}
-      <section className="py-32 relative border-y border-primary/10 bg-secondary/30">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.05),transparent_50%)] pointer-events-none" />
-        <div className="container mx-auto px-6 text-center max-w-3xl relative z-10">
-          <span className="text-primary text-sm font-medium tracking-[0.2em] uppercase mb-4 block">The Future Of Fashion</span>
-          <h2 className="font-serif text-4xl md:text-6xl text-foreground mb-8">Experience AI-Powered Design</h2>
-          <p className="text-muted-foreground text-lg mb-10">
-            Step into our virtual atelier. Describe your dream outfit, customize every detail, and let our AI bring your vision to life before it's meticulously crafted for you.
-          </p>
-          <Link href="/studio">
-            <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 h-14 px-10 text-sm tracking-widest uppercase rounded-none shadow-[0_0_20px_rgba(212,175,55,0.3)]">
-              Enter The Studio
-            </Button>
-          </Link>
-        </div>
-      </section>
-
-      {/* Price Tiers */}
-      <section className="py-32 container mx-auto px-6">
-        <div className="text-center mb-20">
-          <h2 className="font-serif text-4xl md:text-5xl text-foreground mb-4">Luxury For Every Journey</h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">Three distinct collections designed to accompany you through every stage of your style evolution.</p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          <TierCard 
-            title="LOW LUXURY" 
-            subtitle="Affordable Premium"
-            desc="Accessible elegance for the modern everyday wardrobe. Premium materials with subtle design notes."
-            color="border-white/10"
-            glow="rgba(255,255,255,0.05)"
-          />
-          <TierCard 
-            title="MID LUXURY" 
-            subtitle="Elite Collection"
-            desc="The core LEGA experience. Distinctive silhouettes, advanced fabrics, and unmistakable presence."
-            color="border-primary/40"
-            glow="rgba(212,175,55,0.15)"
-            featured
-          />
-          <TierCard 
-            title="HIGH LUXURY" 
-            subtitle="Ultra Premium Designer"
-            desc="Our most exclusive pieces. Haute couture craftsmanship, rare materials, and visionary design."
-            color="border-primary"
-            glow="rgba(212,175,55,0.3)"
-          />
-        </div>
-      </section>
-
-      {/* Marquee */}
-      <div className="py-8 bg-primary text-primary-foreground overflow-hidden flex border-y border-primary/50">
-        <div className="flex animate-[marquee_20s_linear_infinite] whitespace-nowrap">
-          {[...marqueeValues, ...marqueeValues].map((val, i) => (
-            <div key={i} className="flex items-center">
-              <span className="text-lg md:text-2xl font-serif tracking-wider uppercase px-8">{val}</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-primary-foreground/50 mx-4"></span>
+      <section className="border-y border-[#b99542]/20 bg-[#100e0b]">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-2 divide-x divide-y divide-[#b99542]/15 sm:grid-cols-4 sm:divide-y-0">
+          {benefits.map(({ icon: Icon, title, detail }) => (
+            <div key={title} className="flex items-center gap-3 px-4 py-5 sm:px-5 lg:justify-center">
+              <Icon className="h-5 w-5 shrink-0 text-[#c9a64a]" />
+              <div>
+                <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#e7d8b6] sm:text-[10px]">{title}</p>
+                <p className="mt-1 text-[9px] text-white/45 sm:text-[10px]">{detail}</p>
+              </div>
             </div>
           ))}
         </div>
-      </div>
+      </section>
 
+      <section className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 lg:py-28">
+        <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="mb-3 text-[10px] uppercase tracking-[0.34em] text-[#c9a64a]">Discover your signature</p>
+            <h2 className="font-serif text-4xl text-[#f4eee1] sm:text-5xl">The LEGA Collections</h2>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-white/50">Curated fashion for every expression — from everyday statements to unforgettable occasions.</p>
+          </div>
+          <Link href="/collections" className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-[#d8b65f] hover:text-white">
+            View all collections <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
 
-    </div>
-  );
-}
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 xl:grid-cols-5">
+          {collections.map(({ title, subtitle, image, href, icon: Icon }, index) => (
+            <motion.div
+              key={title}
+              initial={{ opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.55, delay: index * 0.06 }}
+            >
+              <Link href={href}>
+                <div className="group relative aspect-[4/5] cursor-pointer overflow-hidden border border-[#b99542]/20 bg-[#17130f]">
+                  <img src={image} alt={`LEGA ${title} collection`} loading="lazy" className="h-full w-full object-cover opacity-80 transition duration-700 group-hover:scale-105 group-hover:opacity-100" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/5 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-3 sm:p-5">
+                    <Icon className="mb-3 h-4 w-4 text-[#d8b65f]" />
+                    <h3 className="font-serif text-xl text-white sm:text-2xl">{title}</h3>
+                    <p className="mt-1 text-[9px] uppercase tracking-[0.13em] text-white/60">{subtitle}</p>
+                    <span className="mt-3 inline-flex items-center gap-2 text-[9px] uppercase tracking-[0.18em] text-[#e3c56d]">Explore <ArrowRight className="h-3 w-3" /></span>
+                  </div>
+                </div>
+              </Link>
+            </motion.div>
+          ))}
+        </div>
+      </section>
 
-function FeaturedCard({ title, image, href, delay }: { title: string, image: string, href: string, delay: number }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.8, delay }}
-    >
-      <Link href={href}>
-        <div className="group relative aspect-[3/4] overflow-hidden bg-secondary border border-border hover:border-primary/50 transition-colors cursor-pointer">
-          <img 
-            src={image} 
-            alt={title}
-            className="w-full h-full object-cover opacity-70 transition-transform duration-1000 group-hover:scale-110 group-hover:opacity-100"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-          <div className="absolute bottom-8 left-8 right-8 flex justify-between items-end">
-            <h3 className="font-serif text-3xl text-foreground group-hover:text-primary transition-colors">{title}</h3>
-            <span className="text-primary opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
-              <ArrowRight className="w-6 h-6" />
-            </span>
+      <section className="border-y border-[#b99542]/20 bg-[#100e0b]">
+        <div className="mx-auto grid max-w-[1440px] items-center gap-0 lg:grid-cols-2">
+          <div className="relative min-h-[360px] overflow-hidden sm:min-h-[480px]">
+            <img src="/images/lega-model-3.webp" alt="LEGA fashion lookbook editorial" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-center" />
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#100e0b]/35" />
+          </div>
+          <div className="px-7 py-14 sm:px-12 lg:px-16">
+            <p className="mb-4 text-[10px] uppercase tracking-[0.34em] text-[#c9a64a]">The LEGA Atelier</p>
+            <h2 className="font-serif text-4xl leading-tight text-[#f4eee1] sm:text-5xl">Your style.<br />Your story.<br /><span className="italic text-[#d8b65f]">Your LEGA.</span></h2>
+            <p className="mt-6 max-w-lg text-sm leading-7 text-white/55">Explore the fashion studio, discover styling inspiration and shape a look that feels entirely your own.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/studio"><Button className="h-12 rounded-none bg-[#c9a64a] px-7 text-[10px] uppercase tracking-[0.18em] text-black hover:bg-[#e1c46e]">Explore the Studio <ArrowRight className="ml-2 h-4 w-4" /></Button></Link>
+              <Link href="/ai-stylist"><Button variant="outline" className="h-12 rounded-none border-[#b99542]/60 px-7 text-[10px] uppercase tracking-[0.18em] text-[#e3c56d] hover:bg-[#b99542]/10">Meet the Stylist</Button></Link>
+            </div>
           </div>
         </div>
-      </Link>
-    </motion.div>
-  );
-}
+      </section>
 
-function TierCard({ title, subtitle, desc, color, glow, featured = false }: any) {
-  return (
-    <motion.div 
-      whileHover={{ y: -10 }}
-      className={`relative p-10 border ${color} bg-card flex flex-col items-center text-center transition-all duration-500`}
-      style={{ boxShadow: featured ? `0 0 40px ${glow}` : 'none' }}
-    >
-      {featured && (
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary text-primary-foreground px-4 py-1 text-[10px] tracking-widest uppercase font-bold">
-          Signature
-        </div>
-      )}
-      <h3 className="text-sm text-primary tracking-[0.2em] mb-2">{title}</h3>
-      <h4 className="font-serif text-2xl text-foreground mb-6">{subtitle}</h4>
-      <div className={`w-12 h-[1px] bg-primary/30 mb-6`} />
-      <p className="text-muted-foreground text-sm leading-relaxed mb-8">{desc}</p>
-      <Button variant={featured ? "default" : "outline"} className={`mt-auto w-full rounded-none ${featured ? 'bg-primary text-primary-foreground hover:bg-primary/90' : 'border-primary/50 text-primary hover:bg-primary/10'}`}>
-        Explore Tier
-      </Button>
-    </motion.div>
+      <section className="mx-auto max-w-[1440px] px-4 py-20 text-center sm:px-6 lg:py-24">
+        <p className="text-[10px] uppercase tracking-[0.36em] text-[#c9a64a]">Live Everyday With Glamour And Authenticity</p>
+        <h2 className="mx-auto mt-5 max-w-3xl font-serif text-3xl leading-tight text-[#f4eee1] sm:text-5xl">Fashion is not what you wear.<br /><span className="italic text-[#d8b65f]">It is how you define yourself.</span></h2>
+        <Link href="/collections">
+          <Button variant="outline" className="mt-9 h-12 rounded-none border-[#b99542]/60 px-8 text-[10px] uppercase tracking-[0.2em] text-[#e3c56d] hover:bg-[#b99542]/10">Discover LEGA <ArrowRight className="ml-2 h-4 w-4" /></Button>
+        </Link>
+      </section>
+    </div>
   );
 }
