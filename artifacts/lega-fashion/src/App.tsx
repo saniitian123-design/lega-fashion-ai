@@ -23,6 +23,7 @@ import AIStylist from "@/pages/AIStylist";
 import About from "@/pages/About";
 import Contact from "@/pages/Contact";
 import Membership from "@/pages/Membership";
+import AdminCatalog from "@/pages/AdminCatalog";
 
 const queryClient = new QueryClient();
 
@@ -33,6 +34,7 @@ function Router() {
       <main className="flex-1">
         <Switch>
           <Route path="/" component={Home} />
+          <Route path="/admin/catalog" component={AdminCatalog} />
           <Route path="/collections" component={Collections} />
           <Route path="/studio" component={Studio} />
           <Route path="/virtual-tryon" component={VirtualTryon} />

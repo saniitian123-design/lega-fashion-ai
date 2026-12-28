@@ -60,6 +60,9 @@ Recommended preview deployment:
    - `PORT` should use Hostinger's injected application port (the server defaults to 3000 for local testing)
    - `VITE_WOOCOMMERCE_CART_URL=https://shop.legafashion.com/cart/`
    - No `VITE_WOOCOMMERCE_STORE_API_URL` is needed; catalogue requests use the same-origin `/api/store` proxy.
+   - `LEGA_ADMIN_TOKEN`: a long private token used to unlock `/admin/catalog`.
+   - `WC_CONSUMER_KEY` and `WC_CONSUMER_SECRET`: WooCommerce REST API credentials with Read/Write permission. Keep these server-side; never prefix them with `VITE_`.
+   - Optional `WC_REST_API_BASE_URL=https://shop.legafashion.com/wp-json/wc/v3`.
 9. Deploy and test the preview domain before changing the main domain.
 
 The storefront uses a same-origin read-only product proxy at `/api/store`; no WooCommerce API secret is exposed to the browser. Do not put WordPress passwords, WooCommerce REST API consumer secrets, or payment credentials in Vite variables.
@@ -107,3 +110,21 @@ Add only verified public customer-facing Flipkart URLs in `src/lib/flipkart-link
 9. Only after successful tests and backup, promote the preview storefront to `legafashion.com`.
 
 No deployment to the main domain should occur until the customer order journey has been tested end-to-end.
+
+
+## Private catalogue manager
+
+The private catalogue workspace is available at `/admin/catalog`. The user unlocks it with `LEGA_ADMIN_TOKEN`; the Node server uses the server-side WooCommerce credentials to list, create, update and delete products through the WooCommerce REST API.
+
+Supported chat commands:
+
+```text
+ADD | bags | Product name | 1399 | SKU | https-image-url (optional) | publish (optional) | instock (optional)
+UPDATE | SKU | PRICE | 1599
+UPDATE | SKU | STOCK | instock
+REMOVE | SKU | CONFIRM
+```
+
+New products default to Draft and Out of stock unless publishing and stock are explicitly requested. Before enabling the workspace, create a WooCommerce REST API key (Read/Write) for the store and add the three secrets as Hostinger runtime environment variables. Never paste the keys into this chat or the public frontend.
+
+UPI is not assumed from an ordinary UPI ID. Configure a supported UPI payment gateway in WooCommerce → Settings → Payments, and test successful/failed orders, refunds and order-status updates before launch. A payment link alone does not reconcile WooCommerce orders.

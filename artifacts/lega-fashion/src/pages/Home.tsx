@@ -53,12 +53,12 @@ export default function Home() {
               initial={{ opacity: 0, scale: 1.03 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1.1, ease: "easeOut" }}
-              className="relative min-h-[58vh] overflow-hidden bg-secondary lg:min-h-[78vh]"
+              className="relative min-h-[62vh] overflow-hidden bg-secondary lg:min-h-[78vh]"
             >
               <img
                 src="/images/lega-model-1.webp"
                 alt="LEGA fashion model wearing a floral dress"
-                className="absolute inset-0 h-full w-full object-cover object-[center_18%]"
+                className="absolute inset-0 h-full w-full object-cover object-[center_24%] [image-rendering:auto]"
                 fetchPriority="high"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10" />
@@ -114,6 +114,24 @@ export default function Home() {
                   </Link>
                 </motion.div>
               </div>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-px border-x border-b border-primary/15 bg-primary/15 sm:grid-cols-4">
+            <div className="bg-[#0a0908] px-3 py-5 text-center">
+              <span className="block font-serif text-lg text-primary">Bags</span>
+              <span className="mt-1 block text-[9px] uppercase tracking-[0.18em] text-muted-foreground">Statement pieces</span>
+            </div>
+            <div className="bg-[#0a0908] px-3 py-5 text-center">
+              <span className="block font-serif text-lg text-primary">Shoes</span>
+              <span className="mt-1 block text-[9px] uppercase tracking-[0.18em] text-muted-foreground">Distinctive steps</span>
+            </div>
+            <div className="bg-[#0a0908] px-3 py-5 text-center">
+              <span className="block font-serif text-lg text-primary">Dresses</span>
+              <span className="mt-1 block text-[9px] uppercase tracking-[0.18em] text-muted-foreground">The modern edit</span>
+            </div>
+            <div className="bg-[#0a0908] px-3 py-5 text-center">
+              <span className="block font-serif text-lg text-primary">Indian Wear</span>
+              <span className="mt-1 block text-[9px] uppercase tracking-[0.18em] text-muted-foreground">Occasion dressing</span>
             </div>
           </div>
           <div className="py-7 text-center">
