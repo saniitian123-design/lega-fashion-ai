@@ -56,7 +56,7 @@ function Router() {
       </main>
       {!isPrivateCatalogue && <Footer />}
       {!isPrivateCatalogue && <FloatingAI />}
-      {!isPrivateCatalogue && <LuxuryCursor />
+      {!isPrivateCatalogue && <LuxuryCursor />}
     </div>
   );
 }
