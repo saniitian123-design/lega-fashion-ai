@@ -21,79 +21,65 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b ${
-        scrolled
-          ? "bg-background/90 backdrop-blur-md border-primary/20 py-3"
-          : "bg-black/20 backdrop-blur-sm border-transparent py-5"
-      }`}
-    >
-      <div className="container mx-auto px-6 flex items-center justify-between gap-4">
+    <nav className="fixed left-0 right-0 top-0 z-50 border-b border-[#b99542]/25 bg-[#080706]/95 backdrop-blur-xl">
+      <div className="hidden border-b border-[#b99542]/15 bg-[#100e0b] sm:block">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-2 text-[9px] uppercase tracking-[0.17em] text-white/50">
+          <span>A BharatGlobalX brand</span>
+          <span className="text-[#d8b65f]">New Collection · The LEGA Edit</span>
+          <a href="mailto:care@legafashion.com" className="transition hover:text-[#e3c56d]">care@legafashion.com</a>
+        </div>
+      </div>
+
+      <div className={`mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 transition-all duration-300 sm:px-6 ${scrolled ? "py-2" : "py-3 sm:py-4"}`}>
         <Link href="/">
           <img
             src="/images/lega-original-logo.webp"
             alt="LEGA — Live Everyday With Glamour And Authenticity"
-            className="h-12 sm:h-14 w-auto max-w-[132px] object-contain cursor-pointer"
+            className="h-11 w-auto max-w-[112px] cursor-pointer object-contain sm:h-14 sm:max-w-[140px]"
           />
         </Link>
 
-        <div className="hidden lg:flex items-center gap-6">
+        <div className="hidden items-center gap-4 xl:flex 2xl:gap-5">
           {navigation.map((item) => (
             <NavLink key={item.href} href={item.href}>{item.label}</NavLink>
           ))}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
           <Link href="/ai-stylist">
-            <Button variant="ghost" size="icon" className="text-primary hover:bg-primary/10" title="LEGA AI Stylist">
-              <Sparkles className="w-5 h-5" />
+            <Button variant="ghost" size="icon" className="h-9 w-9 text-[#d8b65f] hover:bg-[#b99542]/10" title="LEGA AI Stylist">
+              <Sparkles className="h-4 w-4 sm:h-5 sm:w-5" />
             </Button>
           </Link>
-          <a
-            href={storeCartUrl}
-            aria-label="Open LEGA shopping cart"
-            title="Shopping bag"
-            className="inline-flex h-10 w-10 items-center justify-center text-primary hover:bg-primary/10 transition-colors"
-          >
-            <ShoppingBag className="w-5 h-5" />
+          <a href={storeCartUrl} aria-label="Open LEGA shopping cart" title="Shopping bag" className="inline-flex h-9 w-9 items-center justify-center text-[#d8b65f] transition hover:bg-[#b99542]/10 sm:h-10 sm:w-10">
+            <ShoppingBag className="h-4 w-4 sm:h-5 sm:w-5" />
           </a>
           <Link href="/membership">
-            <Button variant="outline" className="hidden sm:flex border-primary/50 text-primary hover:bg-primary hover:text-primary-foreground">
-              <Diamond className="w-4 h-4 mr-2" /> VIP
+            <Button variant="outline" className="hidden h-9 border-[#b99542]/50 px-3 text-[9px] uppercase tracking-[0.15em] text-[#d8b65f] hover:bg-[#b99542]/10 sm:flex">
+              <Diamond className="mr-2 h-3.5 w-3.5" /> VIP
             </Button>
           </Link>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="lg:hidden text-foreground hover:text-primary"
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileOpen}
-            onClick={() => setMobileOpen((value) => !value)}
-          >
-            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          <Button variant="ghost" size="icon" className="h-9 w-9 text-[#e9dfca] hover:text-[#d8b65f] xl:hidden" aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen} onClick={() => setMobileOpen((value) => !value)}>
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
         </div>
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden border-t border-primary/20 bg-background/95 backdrop-blur-md px-6 py-4">
-          <div className="grid grid-cols-2 gap-4">
+        <div className="border-t border-[#b99542]/20 bg-[#090807] px-5 py-4 xl:hidden">
+          <div className="grid grid-cols-2 gap-x-5 gap-y-2">
             {navigation.map((item) => (
               <Link key={item.href} href={item.href}>
-                <span onClick={() => setMobileOpen(false)} className="block py-2 text-xs tracking-widest uppercase text-foreground hover:text-primary">
-                  {item.label}
-                </span>
+                <span onClick={() => setMobileOpen(false)} className="block cursor-pointer border-b border-white/5 py-3 text-[10px] uppercase tracking-[0.16em] text-white/75 transition hover:text-[#d8b65f]">{item.label}</span>
               </Link>
             ))}
-            <a href={storeCartUrl} className="col-span-2 py-2 text-xs tracking-widest uppercase text-primary">
-              Shopping Bag / Checkout
-            </a>
+            <a href={storeCartUrl} className="col-span-2 py-3 text-[10px] uppercase tracking-[0.16em] text-[#d8b65f]">Shopping Bag / Checkout</a>
           </div>
         </div>
       )}
@@ -104,9 +90,9 @@ export function Navbar() {
 function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <Link href={href}>
-      <span className="text-sm tracking-widest uppercase text-muted-foreground hover:text-primary transition-colors cursor-pointer relative group">
+      <span className="group relative cursor-pointer whitespace-nowrap text-[10px] uppercase tracking-[0.14em] text-white/65 transition hover:text-[#e3c56d] 2xl:text-[11px]">
         {children}
-        <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-primary transition-all duration-300 group-hover:w-full"></span>
+        <span className="absolute -bottom-2 left-0 h-px w-0 bg-[#d8b65f] transition-all duration-300 group-hover:w-full" />
       </span>
     </Link>
   );
