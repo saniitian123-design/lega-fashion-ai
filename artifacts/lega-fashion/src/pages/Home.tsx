@@ -16,6 +16,10 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { GoldParticles } from "@/components/GoldParticles";
+import { ProductCard } from "@/components/ProductCard";
+import { useStoreProducts } from "@/hooks/useStoreProducts";
+import { formatStorePrice, productCategory, productImage, type WooCommerceProduct } from "@/lib/woocommerce";
+import { getFlipkartProductButtonLabel, getFlipkartProductUrl } from "@/lib/flipkart-links";
 
 const collections = [
   { title: "Bags", subtitle: "Statement pieces", image: "/images/bags-featured.png", href: "/bags", icon: ShoppingBag },
@@ -216,5 +220,75 @@ export default function Home() {
         </Link>
       </section>
     </div>
+  );
+}
+
+function NewArrivals() {
+  const { data, isLoading, isError } = useStoreProducts();
+  const products = (data || []).slice(0, 4);
+
+  return (
+    <section className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 lg:py-24">
+      <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="mb-3 text-[10px] uppercase tracking-[0.34em] text-[#c9a64a]">Fresh from the atelier</p>
+          <h2 className="font-serif text-4xl text-[#f4eee1] sm:text-5xl">New Arrivals</h2>
+          <p className="mt-3 max-w-xl text-sm leading-6 text-white/50">Discover the latest pieces added to the LEGA collection.</p>
+        </div>
+        <Link href="/collections" className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-[#d8b65f] hover:text-white">
+          View all products <ArrowRight className="h-4 w-4" />
+        </Link>
+      </div>
+
+      {isLoading && <p className="py-12 text-center text-sm text-white/45">Loading the latest LEGA pieces…</p>}
+      {isError && <p className="py-12 text-center text-sm text-white/45">The collection is temporarily unavailable. Please visit the collections page again shortly.</p>}
+      {!isLoading && !isError && products.length === 0 && (
+        <div className="border border-[#b99542]/25 bg-[#100e0b] px-6 py-12 text-center">
+          <Sparkles className="mx-auto h-6 w-6 text-[#d8b65f]" />
+          <h3 className="mt-4 font-serif text-2xl text-[#f4eee1]">The next LEGA edit is being prepared</h3>
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-white/50">
+            New arrivals will appear here once genuine LEGA products with verified SKUs, photographs, prices and stock are published.
+          </p>
+          <Link href="/collections">
+            <Button variant="outline" className="mt-6 h-11 rounded-none border-[#b99542]/60 px-6 text-[10px] uppercase tracking-[0.18em] text-[#e3c56d] hover:bg-[#b99542]/10">
+              Explore collections <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+          </Link>
+        </div>
+      )}
+      {!!products.length && (
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {products.map((product) => (
+            <HomeStoreProduct key={product.id} product={product} />
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
+function HomeStoreProduct({ product }: { product: WooCommerceProduct }) {
+  const category = product.categories?.[0]?.slug || "";
+  const fallback = category.includes("bag")
+    ? "/images/bags-featured.png"
+    : category.includes("shoe")
+      ? "/images/shoes-featured.png"
+      : category.includes("indian") || category.includes("bridal")
+        ? "/images/bridal-hero.png"
+        : "/images/dress-featured.png";
+
+  return (
+    <ProductCard
+      id={String(product.id)}
+      name={product.name}
+      image={productImage(product, fallback)}
+      price={formatStorePrice(product)}
+      category={productCategory(product)}
+      permalink={product.permalink}
+      flipkartUrl={getFlipkartProductUrl(product.sku, product.name)}
+      flipkartLabel={getFlipkartProductButtonLabel(product.sku)}
+      isInStock={product.is_in_stock !== false}
+      sku={product.sku}
+    />
   );
 }
