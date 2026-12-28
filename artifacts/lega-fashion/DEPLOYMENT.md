@@ -128,3 +128,19 @@ REMOVE | SKU | CONFIRM
 New products default to Draft and Out of stock unless publishing and stock are explicitly requested. Before enabling the workspace, create a WooCommerce REST API key (Read/Write) for the store and add the three secrets as Hostinger runtime environment variables. Never paste the keys into this chat or the public frontend.
 
 UPI is not assumed from an ordinary UPI ID. Configure a supported UPI payment gateway in WooCommerce → Settings → Payments, and test successful/failed orders, refunds and order-status updates before launch. A payment link alone does not reconcile WooCommerce orders.
+
+
+## Customer checkout and payment setup
+
+- The customer purchase button on LEGA collection cards opens the matching WooCommerce product permalink. The customer completes the order through the LEGA WooCommerce cart and checkout; a Flipkart purchase button is shown only for an exact verified public Flipkart listing URL mapped to that product's WooCommerce SKU.
+- Do not map Seller Hub dashboard URLs, generic Flipkart search results, or a listing for a different size/colour variant. Add the exact public listing URL to `src/lib/flipkart-links.ts` only after matching the SKU and variant.
+- Merchant UPI ID supplied by the owner: `8420446661@pthdfc`. Configure it inside a supported WooCommerce UPI payment gateway/provider. Do not treat a static UPI QR or a payment screenshot as order confirmation; the gateway must return a verified payment result to WooCommerce.
+- Keep Cash on Delivery as a separate WooCommerce payment method. The optional plugin at `wordpress/lega-cod-per-item-fee.php` adds ₹10 for each product unit in the cart only when COD is selected. Example: quantity 1 = ₹10; quantity 3 = ₹30. It does not add the fee for prepaid/UPI orders.
+- Install the COD plugin only on the WooCommerce backend at `shop.legafashion.com`: copy the PHP file into `wp-content/plugins/lega-cod-per-item-fee/lega-cod-per-item-fee.php`, then activate **LEGA COD Per-Item Fee** in WordPress → Plugins. Test quantity changes, switching between COD and prepaid methods, cart refresh, checkout blocks/classic checkout, taxes and refunds before launch. Confirm the GST treatment of the fee with the accountant before activation.
+- Current merchant payment provider is not yet configured/verified in this codebase. Do not show a “UPI active” claim until a successful live test order has been reconciled in WooCommerce.
+
+## Fulfilment and catalogue operations
+
+- Initial launch catalogue target: 100 genuine products across LEGA categories. The previous nine generic/test products are not approved inventory and must not be promoted as LEGA stock.
+- Known dispatch locations: Delhi and Tufanganj, Cooch Behar, PIN 736160. Configure shipping zones, pickup/warehouse origin, serviceability, package weights and delivery rates in WooCommerce and Flipkart Seller Hub before enabling checkout for those destinations.
+- The private product workspace at `/admin/catalog` can create draft products, update price/name/status/stock and remove products through server-side WooCommerce credentials. Keep the admin token and WooCommerce REST credentials in Hostinger runtime environment variables only.
