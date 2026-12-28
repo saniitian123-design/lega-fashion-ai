@@ -86,7 +86,7 @@ export function Footer() {
 
         <div className="border-t border-primary/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-muted-foreground text-xs tracking-wider uppercase">
-            © 2025 LEGA Fashion. All Rights Reserved.
+            © 2026 LEGA Fashion. All Rights Reserved.
           </p>
           <div className="flex gap-6 text-xs text-muted-foreground">
             <a href="#" className="hover:text-primary transition-colors">Privacy Policy</a>
