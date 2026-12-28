@@ -147,3 +147,17 @@ UPI is not assumed from an ordinary UPI ID. Configure a supported UPI payment ga
 - Initial launch catalogue target: 100 genuine products across LEGA categories. The previous nine generic/test products are not approved inventory and must not be promoted as LEGA stock.
 - Known dispatch locations: Delhi and Tufanganj, Cooch Behar, PIN 736160. Configure shipping zones, pickup/warehouse origin, serviceability, package weights and delivery rates in WooCommerce and Flipkart Seller Hub before enabling checkout for those destinations.
 - The private product workspace at `/admin/catalog` can create draft products, update price/name/status/stock and remove products through server-side WooCommerce credentials. Keep the admin token and WooCommerce REST credentials in Hostinger runtime environment variables only.
+
+
+## ChatGPT-native catalogue management (private GPT Action)
+
+The Node backend now exposes a dedicated authenticated API under `/api/chatgpt` for a private custom GPT Action. The OpenAPI contract is in `LEGA_PRODUCT_MANAGER_OPENAPI.yaml`; setup steps and instructions are in `chatgpt/README.md` and `chatgpt/LEGA_PRODUCT_MANAGER_INSTRUCTIONS.md`.
+
+Required additional Hostinger runtime variable:
+- `LEGA_CHATGPT_ACTION_TOKEN`: a separate long random secret used as the Bearer API key by the private ChatGPT GPT Action.
+
+The GPT Action server URL currently defaults to `https://preview.legafashion.com`. It must point to the actual HTTPS hostname running `server.mjs`, not merely a static Vite export. The Node server must be running with the WooCommerce REST API credentials and the separate ChatGPT Action token.
+
+The ChatGPT Action can list LEGA products, list categories, add products, update products, and move products to WooCommerce trash. It can only manage products whose SKU begins `LEGA-`; new products default to Draft and Out of stock. Delete requires explicit confirmation and is reversible trash, not permanent deletion.
+
+Important: ordinary ChatGPT conversations cannot call arbitrary private endpoints unless the private GPT Action is connected. The one-time custom GPT Action setup is required; after that, the owner can manage products by natural-language instructions inside that private GPT.
