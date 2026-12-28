@@ -97,6 +97,9 @@ An import header template is available at `woocommerce-import-template.csv`.
 
 Add only verified public customer-facing Flipkart URLs in `src/lib/flipkart-links.ts`, mapped to the exact WooCommerce SKU. Never use Seller Hub dashboard URLs. Amazon buttons remain disabled until public Amazon product listings exist.
 
+- Existing Seller Hub SKUs previously identified for the LEGA handbag catalogue: `LEGA-HB-0005` (yellow handbag), `LEGA-HB-69` (brown/black handbag), and `LEGA-HB-0007` (maroon/red handbag). Their exact public customer-facing Flipkart product URLs were not available in the prior checkout discussion or public search, so no Flipkart buttons are enabled for them yet. Do not guess URLs from SKU names.
+
+
 ## Launch checklist
 
 1. Full backup of current WordPress source and current live frontend.
