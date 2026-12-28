@@ -84,7 +84,7 @@ export async function fetchStoreProducts(category?: string): Promise<WooCommerce
     throw new Error("WooCommerce returned an unexpected product catalogue response.");
   }
 
-  const products = data as WooCommerceProduct[];
+  const products = (data as WooCommerceProduct[]).filter(isApprovedLegaProduct);
   return category ? products.filter((product) => matchesStoreCategory(product, category)) : products;
 }
 
