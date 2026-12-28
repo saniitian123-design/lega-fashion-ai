@@ -41,6 +41,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Validate Node backend syntax
+        working-directory: artifacts/lega-fashion
+        run: node --check server.mjs
+
       - name: Type-check LEGA
         working-directory: artifacts/lega-fashion
         env:
@@ -62,5 +66,18 @@ jobs:
         with:
           name: lega-fashion-hostinger-dist
           path: artifacts/lega-fashion/dist/public/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload Hostinger Node backend bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: lega-fashion-node-backend
+          path: |
+            artifacts/lega-fashion/package.json
+            artifacts/lega-fashion/server.mjs
+            artifacts/lega-fashion/dist/public/
+            artifacts/lega-fashion/LEGA_PRODUCT_MANAGER_OPENAPI.yaml
+            artifacts/lega-fashion/chatgpt/
           if-no-files-found: error
           retention-days: 14
