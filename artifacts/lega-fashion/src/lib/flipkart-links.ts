@@ -1,37 +1,33 @@
 /**
- * Add only verified public customer-facing Flipkart URLs here.
- * Keys must match the exact WooCommerce product SKU.
+ * Exact public Flipkart product URLs, mapped to the matching WooCommerce SKU.
  *
- * Do not use Seller Hub dashboard URLs or guess a product URL from an FSN.
- * When no verified direct listing URL is mapped, the storefront falls back
- * to a Flipkart search for that exact product name.
+ * Add an entry only after checking that the URL opens the exact LEGA product
+ * and variant on Flipkart. Never substitute a Seller Hub URL or a generic
+ * marketplace search result: customers must land on the matching listing.
  */
 export const flipkartLinksBySku: Record<string, string> = {};
 
-export function getFlipkartProductUrl(sku?: string, productName?: string): string | undefined {
-  if (sku) {
-    const directUrl = flipkartLinksBySku[sku.trim()];
-    if (directUrl) {
-      try {
-        const parsed = new URL(directUrl);
-        if (
-          parsed.protocol === "https:" &&
-          (parsed.hostname === "flipkart.com" || parsed.hostname.endsWith(".flipkart.com"))
-        ) {
-          return parsed.toString();
-        }
-      } catch {
-        // Ignore an invalid manually-entered listing URL and use search below.
-      }
+export function getFlipkartProductUrl(sku?: string): string | undefined {
+  if (!sku) return undefined;
+  const directUrl = flipkartLinksBySku[sku.trim()];
+  if (!directUrl) return undefined;
+
+  try {
+    const parsed = new URL(directUrl);
+    if (
+      parsed.protocol === "https:" &&
+      (parsed.hostname === "flipkart.com" || parsed.hostname.endsWith(".flipkart.com")) &&
+      parsed.pathname.length > 1
+    ) {
+      return parsed.toString();
     }
+  } catch {
+    // An invalid or incomplete listing URL is deliberately not shown to shoppers.
   }
 
-  const name = productName?.trim();
-  if (!name) return undefined;
-
-  return `https://www.flipkart.com/search?q=${encodeURIComponent(name)}`;
+  return undefined;
 }
 
-export function getFlipkartProductButtonLabel(sku?: string): string {
-  return sku && flipkartLinksBySku[sku.trim()] ? "Buy on Flipkart" : "Find on Flipkart";
+export function getFlipkartProductButtonLabel(): string {
+  return "Buy on Flipkart";
 }
