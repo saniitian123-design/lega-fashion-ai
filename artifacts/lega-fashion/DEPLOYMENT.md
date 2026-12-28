@@ -15,7 +15,7 @@ Keep the existing `main` branch and current live `legafashion.com` website untou
 - Hostinger Business Web Hosting is active for `legafashion.com`.
 - WordPress admin is accessible on the temporary Hostinger address `peaceful-papayawhip-ferret-22.hostingersite.com`.
 - WooCommerce is active and INR (₹) is selected.
-- The exported store had nine older generic products. Keep the CSV export; don't treat those demo/test records as approved LEGA inventory.
+- The exported store had nine older generic products. Keep the CSV export; don't treat those demo/test records as approved LEGA inventory. The storefront now displays only published products whose SKU starts with `LEGA-`, so these legacy/demo records stay hidden unless they are deliberately given an approved LEGA SKU.
 
 ## Recommended domain layout
 
