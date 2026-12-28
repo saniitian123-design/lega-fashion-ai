@@ -59,78 +59,83 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Hero Section */}
-      <section className="relative h-screen w-full overflow-hidden flex items-center justify-center">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-black/60 z-10" />
-          <img 
-            src="/images/lega-model-1.webp" 
-            alt="LEGA model wearing a floral dress" 
-            className="w-full h-full object-cover object-[center_20%] opacity-60"
-          />
-        </div>
-        <GoldParticles />
-        
-        <motion.div 
-          style={{ y, opacity }}
-          className="relative z-20 flex flex-col items-center text-center px-4 max-w-4xl"
-        >
-          <motion.h1 
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.5, ease: "easeOut" }}
-            className="font-serif text-6xl md:text-8xl lg:text-9xl font-bold tracking-widest text-primary mb-6"
-            style={{ textShadow: "0 0 40px rgba(212, 175, 55, 0.5)" }}
-          >
-            LEGA
-          </motion.h1>
-          
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.5 }}
-            className="font-serif text-xl md:text-3xl text-foreground mb-4 italic tracking-wide"
-          >
-            Live Everyday With Glamour And Authenticity
-          </motion.p>
-          
-          <motion.p 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 1 }}
-            className="text-sm md:text-base text-muted-foreground uppercase tracking-[0.3em] mb-12"
-          >
-            Fashion That Defines You
-          </motion.p>
-          
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 1.5 }}
-            className="flex flex-col sm:flex-row gap-6 w-full sm:w-auto"
-          >
-            <Link href="/collections">
-              <Button size="lg" className="w-full sm:w-auto bg-primary text-primary-foreground hover:bg-primary/90 h-14 px-8 text-sm tracking-widest uppercase rounded-none">
-                Enter The LEGA World
-              </Button>
-            </Link>
-            <Link href="/studio">
-              <Button variant="outline" size="lg" className="w-full sm:w-auto border-primary text-primary hover:bg-primary/10 h-14 px-8 text-sm tracking-widest uppercase rounded-none">
-                Design Your Style With AI
-              </Button>
-            </Link>
-          </motion.div>
-        </motion.div>
+      {/* LEGA Editorial Hero — model portrait is the primary visual */}
+      <section className="relative min-h-screen w-full overflow-hidden bg-[#080706] pt-24">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="grid min-h-[78vh] grid-cols-1 overflow-hidden border border-primary/20 lg:grid-cols-2">
+            <motion.div
+              initial={{ opacity: 0, scale: 1.03 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1.1, ease: "easeOut" }}
+              className="relative min-h-[58vh] overflow-hidden bg-secondary lg:min-h-[78vh]"
+            >
+              <img
+                src="/images/lega-model-1.webp"
+                alt="LEGA fashion model wearing a floral dress"
+                className="absolute inset-0 h-full w-full object-cover object-[center_18%]"
+                fetchPriority="high"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10" />
+              <div className="absolute bottom-6 left-6 z-10">
+                <span className="text-[10px] uppercase tracking-[0.32em] text-white/90">
+                  The LEGA Woman
+                </span>
+              </div>
+            </motion.div>
 
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 2.5 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center text-primary/50 animate-bounce"
-        >
-          <span className="text-[10px] tracking-widest uppercase mb-2">Scroll to discover</span>
-          <ChevronDown className="w-5 h-5" />
-        </motion.div>
+            <div className="relative flex flex-col items-center justify-center px-7 py-16 text-center md:px-14 lg:px-16">
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.12),transparent_58%)]" />
+              <GoldParticles />
+              <div className="relative z-10 flex max-w-xl flex-col items-center">
+                <span className="mb-5 text-[10px] uppercase tracking-[0.34em] text-primary">
+                  Fashion that defines you
+                </span>
+                <motion.h1
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 1, ease: "easeOut" }}
+                  className="mb-5 font-serif text-6xl font-bold tracking-[0.12em] text-primary md:text-8xl"
+                  style={{ textShadow: "0 0 36px rgba(212, 175, 55, 0.28)" }}
+                >
+                  LEGA
+                </motion.h1>
+                <motion.p
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.9, delay: 0.2 }}
+                  className="mb-5 font-serif text-xl italic leading-relaxed text-foreground md:text-2xl"
+                >
+                  Live Everyday With Glamour And Authenticity
+                </motion.p>
+                <p className="mb-10 text-xs uppercase tracking-[0.28em] text-muted-foreground">
+                  Bags · Shoes · Dresses · Indian Wear
+                </p>
+                <motion.div
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.9, delay: 0.45 }}
+                  className="flex w-full flex-col justify-center gap-4 sm:flex-row"
+                >
+                  <Link href="/collections">
+                    <Button size="lg" className="h-14 w-full rounded-none bg-primary px-8 text-xs tracking-[0.16em] text-primary-foreground hover:bg-primary/90 sm:w-auto">
+                      Enter The LEGA World
+                    </Button>
+                  </Link>
+                  <Link href="/studio">
+                    <Button variant="outline" size="lg" className="h-14 w-full rounded-none border-primary px-8 text-xs tracking-[0.16em] text-primary hover:bg-primary/10 sm:w-auto">
+                      Design Your Style With AI
+                    </Button>
+                  </Link>
+                </motion.div>
+              </div>
+            </div>
+          </div>
+          <div className="py-7 text-center">
+            <span className="text-[10px] uppercase tracking-[0.34em] text-primary/65">
+              Discover the LEGA collection
+            </span>
+          </div>
+        </div>
       </section>
 
       {/* Featured Collections */}
