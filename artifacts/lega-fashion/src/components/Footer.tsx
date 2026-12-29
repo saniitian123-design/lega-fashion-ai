@@ -14,9 +14,11 @@ export function Footer() {
           {/* Brand Info */}
           <div className="space-y-6">
             <Link href="/">
-              <span className="font-serif text-4xl font-bold tracking-widest text-primary cursor-pointer drop-shadow-[0_0_10px_rgba(212,175,55,0.3)]">
-                LEGA
-              </span>
+              <img
+                src="/images/lega-original-logo.webp"
+                alt="LEGA — Live Everyday With Glamour And Authenticity"
+                className="h-20 w-auto max-w-[180px] object-contain cursor-pointer"
+              />
             </Link>
             <p className="text-muted-foreground text-sm leading-relaxed max-w-xs">
               Live Everyday With Glamour And Authenticity. The future of luxury fashion infused with artificial intelligence.
@@ -48,6 +50,7 @@ export function Footer() {
             <h4 className="font-serif text-xl tracking-wider text-foreground">Collections</h4>
             <ul className="space-y-3">
               <li><FooterLink href="/dresses">Luxury Dresses</FooterLink></li>
+              <li><FooterLink href="/indian-wear">Indian Wear</FooterLink></li>
               <li><FooterLink href="/shoes">Designer Shoes</FooterLink></li>
               <li><FooterLink href="/bags">Premium Bags</FooterLink></li>
               <li><FooterLink href="/bridal">Bridal Elegance</FooterLink></li>
@@ -83,7 +86,7 @@ export function Footer() {
 
         <div className="border-t border-primary/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-muted-foreground text-xs tracking-wider uppercase">
-            © 2025 LEGA Fashion. All Rights Reserved.
+            © 2026 LEGA Fashion. All Rights Reserved.
           </p>
           <div className="flex gap-6 text-xs text-muted-foreground">
             <a href="#" className="hover:text-primary transition-colors">Privacy Policy</a>
