@@ -452,11 +452,13 @@ final class LEGA_Product_Manager_API {
                 unset($args['product_id']);
                 $inner = new WP_REST_Request('PATCH', '/' . self::REST_NAMESPACE . '/products/' . $product_id);
                 $inner->set_param('id', $product_id);
+                $inner->set_header('content-type', 'application/json');
                 $inner->set_body(wp_json_encode($args));
                 $result = self::update_product($inner);
                 break;
             case 'upload_lega_product_image':
                 $inner = new WP_REST_Request('POST', '/' . self::REST_NAMESPACE . '/media');
+                $inner->set_header('content-type', 'application/json');
                 $inner->set_body(wp_json_encode($args));
                 $result = self::upload_media($inner);
                 break;
