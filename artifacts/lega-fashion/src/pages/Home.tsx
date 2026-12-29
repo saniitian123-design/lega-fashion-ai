@@ -48,15 +48,16 @@ export default function Home() {
           className="mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-10"
         >
           <div className="grid overflow-hidden border border-[#c9a65b]/25 bg-[#100d09] shadow-[0_35px_100px_rgba(0,0,0,.55)] lg:grid-cols-[1.02fr_.98fr]">
-            <div className="relative min-h-[520px] overflow-hidden bg-[#17110b] sm:min-h-[680px]">
+            <div className="relative min-h-[620px] overflow-hidden bg-[#17110b] sm:min-h-[760px]">
               <img
-                src="/images/lega-signature-model.webp"
+                src="/images/lega-signature-model.webp?v=20261229-2"
                 alt="The LEGA woman — signature floral dress campaign"
                 fetchPriority="high"
                 decoding="async"
                 className="absolute inset-0 h-full w-full object-cover object-[center_24%]"
                 onError={(event) => {
-                  event.currentTarget.src = "/images/dress-featured.png";
+                  event.currentTarget.onerror = null;
+                  event.currentTarget.src = "/images/lega-model-1.webp";
                 }}
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/5" />
