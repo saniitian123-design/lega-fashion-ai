@@ -1,0 +1,56 @@
+# LEGA Product Manager API (WordPress / WooCommerce)
+
+This plugin adds a private REST API directly to the existing WooCommerce WordPress site. It runs as PHP inside WordPress and does not need a separate Node.js server.
+
+## Install on the existing store
+
+1. Download or package the folder `lega-product-manager-api` as a ZIP containing `lega-product-manager-api.php`.
+2. In WordPress Admin for `shop.legafashion.com`, open Plugins → Add New Plugin → Upload Plugin.
+3. Upload the ZIP, install it, then activate **LEGA Product Manager API**.
+4. Generate a unique token on your computer with `openssl rand -hex 32`.
+5. In Hostinger File Manager, edit the `wp-config.php` for `shop.legafashion.com`. Add this line above the “That's all, stop editing” line:
+   ```php
+   define('LEGA_PRODUCT_MANAGER_TOKEN', 'PASTE_YOUR_64_CHARACTER_RANDOM_TOKEN_HERE');
+   ```
+6. Never put this token in GitHub, a theme file, frontend JavaScript, or a public chat. Do not use the WooCommerce consumer key as this token.
+7. Check the public health endpoint:
+   `https://shop.legafashion.com/wp-json/lega-product-manager/v1/health`
+   It should report `status: ok`, `woocommerce: true`, and `token_configured: true`.
+
+## API endpoints
+
+All endpoints except `/health` require:
+`Authorization: Bearer YOUR_PRIVATE_TOKEN`
+
+- `GET /wp-json/lega-product-manager/v1/categories` — list WooCommerce product categories.
+- `GET /wp-json/lega-product-manager/v1/products?per_page=100&search=bag` — list/search only products with SKUs beginning `LEGA-`.
+- `GET /wp-json/lega-product-manager/v1/products/{id}` — read one approved LEGA product.
+- `POST /wp-json/lega-product-manager/v1/media` — upload a base64 JPEG, PNG or WebP image (maximum 4 MB) to WordPress Media Library.
+- `POST /wp-json/lega-product-manager/v1/products` — create a product. Required: `name`, unique `sku` beginning `LEGA-`, `regular_price`, `category_id`. Optional: `description`, `short_description`, `stock_quantity`, `media_id`, `status`. New products default to draft and out of stock.
+- `PATCH /wp-json/lega-product-manager/v1/products/{id}` — update name, price, descriptions, stock, status, category or image. Existing SKU is immutable.
+- `DELETE /wp-json/lega-product-manager/v1/products/{id}?confirm=true` — move a product to WordPress trash (reversible). Only works for a LEGA SKU and explicit confirmation.
+
+## Example product creation
+
+First call categories and select the correct category ID. If a new image is being used, upload it to `/media` and use the returned `media_id`.
+
+```json
+{
+  "name": "LEGA Signature Shoulder Bag",
+  "sku": "LEGA-BAG-0100",
+  "regular_price": "2499.00",
+  "category_id": 12,
+  "stock_quantity": 10,
+  "media_id": 456,
+  "status": "draft"
+}
+```
+
+## Security and limitations
+
+- The token is stored in `wp-config.php`, not in the plugin source.
+- Requests use constant-time token comparison.
+- The API only lists, reads, updates and trashes products whose existing SKU starts with `LEGA-`. New products must also use a unique `LEGA-` SKU.
+- Delete moves a product to trash; it does not permanently erase it.
+- Images must be genuine JPEG, PNG or WebP files. The API validates the actual image contents and limits uploads to 4 MB.
+- This API is a backend foundation. It is not yet connected to this user's ChatGPT Go account. OpenAI retired custom GPTs on December 11, 2026; custom MCP server connections are currently documented for Business and Enterprise/Edu workspaces, not personal Go accounts. Do not configure the old GPT Action as the production integration. See the root `chatgpt/README.md` for the current ChatGPT connection path and account limitation.
