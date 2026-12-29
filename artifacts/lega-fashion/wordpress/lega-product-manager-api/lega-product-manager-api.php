@@ -479,4 +479,6 @@ final class LEGA_Product_Manager_API {
         return rest_ensure_response(array('jsonrpc' => '2.0', 'id' => $id, 'result' => self::mcp_result($result)));
     }
 
+}
+
 LEGA_Product_Manager_API::boot();
