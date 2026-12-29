@@ -145,6 +145,10 @@ final class LEGA_Product_Manager_API {
             'images' => array_values(array_map(function($image_id) {
                 return array('id' => $image_id, 'src' => wp_get_attachment_url($image_id), 'alt' => get_post_meta($image_id, '_wp_attachment_image_alt', true));
             }, array_filter(array_merge(array($product->get_image_id()), $product->get_gallery_image_ids())))),
+            'tags' => array_map(function($term_id) {
+                $term = get_term($term_id, 'product_tag');
+                return $term && !is_wp_error($term) ? array('id' => $term->term_id, 'name' => $term->name, 'slug' => $term->slug) : null;
+            }, $product->get_tag_ids()),
             'categories' => array_map(function($term_id) {
                 $term = get_term($term_id, 'product_cat');
                 return $term && !is_wp_error($term) ? array('id' => $term->term_id, 'name' => $term->name, 'slug' => $term->slug) : null;
@@ -200,6 +204,27 @@ final class LEGA_Product_Manager_API {
         return rest_ensure_response(self::product_data($product));
     }
 
+    private static function approved_tag_id() {
+        $term = get_term_by('slug', 'lega-approved', 'product_tag');
+        if ($term && !is_wp_error($term)) return (int) $term->term_id;
+        $created = wp_insert_term('LEGA Approved', 'product_tag', array('slug' => 'lega-approved'));
+        if (is_wp_error($created)) return $created;
+        return (int) $created['term_id'];
+    }
+
+    private static function set_publication_approval($product, $status) {
+        $tag_id = self::approved_tag_id();
+        if (is_wp_error($tag_id)) return $tag_id;
+        $tag_ids = array_map('absint', $product->get_tag_ids());
+        if ($status === 'publish') {
+            $tag_ids[] = $tag_id;
+        } else {
+            $tag_ids = array_values(array_diff($tag_ids, array($tag_id)));
+        }
+        $product->set_tag_ids(array_values(array_unique($tag_ids)));
+        return true;
+    }
+
     private static function validate_sku($sku) {
         $sku = wc_clean((string) $sku);
         if (strpos(strtoupper($sku), 'LEGA-') !== 0) {
@@ -238,7 +263,10 @@ final class LEGA_Product_Manager_API {
         $product->set_description(wp_kses_post($body['description'] ?? ''));
         $product->set_short_description(wp_kses_post($body['short_description'] ?? ''));
         $product->set_category_ids(array($category_id));
-        $product->set_status(($body['status'] ?? 'draft') === 'publish' ? 'publish' : 'draft');
+        $new_status = ($body['status'] ?? 'draft') === 'publish' ? 'publish' : 'draft';
+        $product->set_status($new_status);
+        $approval = self::set_publication_approval($product, $new_status);
+        if (is_wp_error($approval)) return $approval;
 
         if (isset($body['stock_quantity'])) {
             $quantity = max(0, (int) $body['stock_quantity']);
@@ -287,6 +315,8 @@ final class LEGA_Product_Manager_API {
             $status = sanitize_key($body['status']);
             if (!in_array($status, array('draft', 'publish', 'private'), true)) return new WP_Error('lega_bad_status', 'Status must be draft, publish or private.', array('status' => 400));
             $product->set_status($status);
+            $approval = self::set_publication_approval($product, $status);
+            if (is_wp_error($approval)) return $approval;
         }
         if (isset($body['stock_quantity'])) {
             $quantity = max(0, (int) $body['stock_quantity']);
