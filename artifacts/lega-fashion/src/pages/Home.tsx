@@ -50,15 +50,11 @@ export default function Home() {
           <div className="grid overflow-hidden border border-[#c9a65b]/25 bg-[#100d09] shadow-[0_35px_100px_rgba(0,0,0,.55)] lg:grid-cols-[1.02fr_.98fr]">
             <div className="relative min-h-[620px] overflow-hidden bg-[#17110b] sm:min-h-[760px]">
               <img
-                src="/images/lega-signature-model.webp?v=20261229-2"
+                src="/images/lega-model-1.webp?v=20261229-4"
                 alt="The LEGA woman — signature floral dress campaign"
                 fetchPriority="high"
                 decoding="async"
                 className="absolute inset-0 h-full w-full object-cover object-[center_24%]"
-                onError={(event) => {
-                  event.currentTarget.onerror = null;
-                  event.currentTarget.src = "/images/lega-model-1.webp";
-                }}
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/5" />
               <span className="absolute bottom-6 left-6 text-[9px] uppercase tracking-[.32em] text-white/85 sm:bottom-9 sm:left-9">The LEGA woman · Signature campaign</span>
