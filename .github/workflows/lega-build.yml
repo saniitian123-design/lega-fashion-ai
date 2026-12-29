@@ -45,6 +45,19 @@ jobs:
         working-directory: artifacts/lega-fashion
         run: node --check server.mjs
 
+      - name: Set up PHP for WordPress plugin validation
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: Validate LEGA WooCommerce PHP plugin
+        run: php -l artifacts/lega-fashion/wordpress/lega-product-manager-api/lega-product-manager-api.php
+
+      - name: Package WordPress plugin
+        run: |
+          cd artifacts/lega-fashion/wordpress
+          zip -r "$GITHUB_WORKSPACE/lega-product-manager-api.zip" lega-product-manager-api
+
       - name: Type-check LEGA
         working-directory: artifacts/lega-fashion
         env:
@@ -79,5 +92,13 @@ jobs:
             artifacts/lega-fashion/dist/public/
             artifacts/lega-fashion/LEGA_PRODUCT_MANAGER_OPENAPI.yaml
             artifacts/lega-fashion/chatgpt/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload LEGA WooCommerce Product Manager plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: lega-product-manager-wordpress-plugin
+          path: lega-product-manager-api.zip
           if-no-files-found: error
           retention-days: 14
