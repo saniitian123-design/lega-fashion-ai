@@ -16,7 +16,7 @@ export default function About() {
         <motion.div initial={false} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }} className="relative">
           <div className="absolute -inset-3 rotate-2 border border-[#c9a65b]/30"/>
           <div className="relative aspect-[4/5] max-h-[760px] overflow-hidden bg-[#17110b]">
-            <img src="/images/lega-signature-model.webp?v=20261229-3" alt="LEGA signature campaign model in the floral dress collection" className="h-full w-full object-cover object-[center_24%]" loading="eager" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = "/images/lega-model-1.webp"; }}/>
+            <img src="/images/lega-model-1.webp?v=20261229-4" alt="LEGA signature campaign model in the floral dress collection" className="h-full w-full object-cover object-[center_24%]" loading="eager"/>
             <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/5"/>
             <p className="absolute bottom-5 left-5 text-[8px] uppercase tracking-[.3em] text-white/85">The LEGA woman · Signature campaign</p>
           </div>
