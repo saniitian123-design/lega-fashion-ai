@@ -26,7 +26,7 @@ All endpoints except `/health` require:
 - `GET /wp-json/lega-product-manager/v1/products?per_page=100&search=bag` — list/search only products with SKUs beginning `LEGA-`.
 - `GET /wp-json/lega-product-manager/v1/products/{id}` — read one approved LEGA product.
 - `POST /wp-json/lega-product-manager/v1/media` — upload a base64 JPEG, PNG or WebP image (maximum 4 MB) to WordPress Media Library.
-- `POST /wp-json/lega-product-manager/v1/products` — create a product. Required: `name`, unique `sku` beginning `LEGA-`, `regular_price`, `category_id`. Optional: `description`, `short_description`, `stock_quantity`, `media_id`, `status`. New products default to draft and out of stock.
+- `POST /wp-json/lega-product-manager/v1/products` — create a product. Required: `name`, unique `sku` beginning `LEGA-`, `regular_price`, `category_id`. Optional: `description`, `short_description`, `stock_quantity`, `media_id`, `status`. New products default to draft and out of stock. Public display additionally requires the `LEGA Approved` tag, automatically applied only when the owner explicitly requests publishing.
 - `PATCH /wp-json/lega-product-manager/v1/products/{id}` — update name, price, descriptions, stock, status, category or image. Existing SKU is immutable.
 - `DELETE /wp-json/lega-product-manager/v1/products/{id}?confirm=true` — move a product to WordPress trash (reversible). Only works for a LEGA SKU and explicit confirmation.
 
@@ -59,7 +59,7 @@ ChatGPT custom MCP connections are currently documented for Business and Enterpr
 
 - The token is stored in `wp-config.php`, not in the plugin source.
 - Requests use constant-time token comparison.
-- The API only lists, reads, updates and trashes products whose existing SKU starts with `LEGA-`. New products must also use a unique `LEGA-` SKU.
+- The API only lists, reads, updates and trashes products whose SKU starts with `LEGA-`. New products must use a unique `LEGA-` SKU. The storefront separately requires the `LEGA Approved` product tag, which the plugin adds only when the owner explicitly publishes through the product manager; draft products and products manually published outside this workflow remain hidden.
 - Delete moves a product to trash; it does not permanently erase it.
 - Images must be genuine JPEG, PNG or WebP files. The API validates the actual image contents and limits uploads to 4 MB.
 - This API is a backend foundation and is not yet installed on the live WooCommerce site or connected to the owner's ChatGPT account. See the ChatGPT conversational product management section above for current plan limitations.
