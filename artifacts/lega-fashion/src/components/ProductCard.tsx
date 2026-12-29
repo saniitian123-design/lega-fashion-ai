@@ -10,8 +10,6 @@ interface ProductCardProps {
   tier?: "LOW LUXURY" | "MID LUXURY" | "HIGH LUXURY";
   category?: string;
   permalink?: string;
-  flipkartUrl?: string;
-  flipkartLabel?: string;
   isInStock?: boolean;
   sku?: string;
 }
@@ -24,8 +22,6 @@ export function ProductCard({
   tier,
   category,
   permalink,
-  flipkartUrl,
-  flipkartLabel,
   isInStock = true,
 }: ProductCardProps) {
   const tierClass =
@@ -88,17 +84,6 @@ export function ProductCard({
               className="inline-flex items-center justify-center gap-2 min-h-11 px-4 bg-primary text-primary-foreground hover:bg-primary/90 text-[11px] font-semibold tracking-widest uppercase transition-colors"
             >
               Shop on LEGA <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          )}
-
-          {flipkartUrl && (
-            <a
-              href={flipkartUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 min-h-10 px-4 border border-primary/50 text-primary hover:bg-primary/10 text-[10px] tracking-widest uppercase transition-colors"
-            >
-              {flipkartLabel || "Find on Flipkart"} <ExternalLink className="w-3.5 h-3.5" />
             </a>
           )}
 
