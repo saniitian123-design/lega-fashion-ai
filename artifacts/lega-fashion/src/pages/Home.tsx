@@ -42,7 +42,7 @@ export default function Home() {
     <div className="min-h-screen overflow-hidden bg-[#090807] text-[#f5efe4]">
       <section ref={heroRef} className="relative isolate overflow-hidden bg-[#090807] pt-24 sm:pt-28">
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 18, scale: .99 }}
+          initial={false}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1.05, ease: [0.16, 1, 0.3, 1] }}
           className="mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-10"
@@ -106,7 +106,7 @@ export default function Home() {
       <section id="collections" className="relative border-y border-[#c9a65b]/15 bg-[#f0e9dc] py-20 text-[#15120e] sm:py-28">
         <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-14">
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 28 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: .3 }}
             transition={transition}
@@ -122,7 +122,7 @@ export default function Home() {
             {collections.map((item, index) => (
               <motion.div
                 key={item.title}
-                initial={reduceMotion ? false : { opacity: 0, y: 35, rotateX: 5 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
                 viewport={{ once: true, amount: .15 }}
                 transition={{ ...transition, delay: index * .08 }}
@@ -161,7 +161,7 @@ export default function Home() {
       <section className="relative overflow-hidden bg-[#11100e] py-24 sm:py-32">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_100%,rgba(177,134,58,.18),transparent_55%)]" />
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 35 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: .35 }}
           transition={transition}
@@ -199,7 +199,7 @@ function SpatialLookbook({ activeLook, setActiveLook, selectedLook, reduceMotion
     <section className="relative overflow-hidden bg-[#0b0a09] py-20 sm:py-28">
       <div className="mx-auto grid max-w-[1500px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[.75fr_1.25fr] lg:gap-16 lg:px-14">
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, x: -35 }}
+          initial={false}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: .3 }}
           transition={transition}
