@@ -384,9 +384,6 @@ final class LEGA_Product_Manager_API {
             'filename' => basename($upload['file']),
         ), 201);
     }
-}
-
-
 
     private static function mcp_tools() {
         $empty = array('type' => 'object', 'properties' => (object) array());
