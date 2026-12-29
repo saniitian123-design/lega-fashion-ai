@@ -142,7 +142,7 @@ UPI is not assumed from an ordinary UPI ID. Configure a supported UPI payment ga
 ## Fulfilment and catalogue operations
 
 - Initial launch catalogue target: 100 genuine products across LEGA categories. The previous nine generic/test products are not approved inventory and must not be promoted as LEGA stock.
-- Dispatch origin: Delhi only. Do not configure any secondary pickup or warehouse location. In WooCommerce → Settings → Shipping, create a Delhi-only shipping zone for Delhi (NCT) / the Delhi PIN codes served by the selected courier. Set the shipping origin/pickup address to the verified Delhi dispatch address, add the chosen courier or flat-rate method, and enter accurate product weights and dimensions. Leave all other locations without a shipping method until expansion. Test a serviceable Delhi PIN code and an out-of-zone PIN code before enabling checkout.
+- Dispatch origin: Delhi only. Do not configure any secondary pickup or warehouse location. Set the WooCommerce store/shipping origin to the verified Delhi dispatch address. Configure delivery zones for the destinations the selected courier actually serves (India-wide if supported), with accurate rates, weights and dimensions. Test a serviceable destination PIN code and a non-serviceable PIN code before enabling checkout. Delhi is the dispatch location, not a restriction that customers must live in Delhi.
 - The private product workspace at `/admin/catalog` can create draft products, update price/name/status/stock and remove products through server-side WooCommerce credentials. Keep the admin token and WooCommerce REST credentials in Hostinger runtime environment variables only.
 
 
