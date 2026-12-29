@@ -443,6 +443,7 @@ final class LEGA_Product_Manager_API {
                 break;
             case 'add_lega_product':
                 $inner = new WP_REST_Request('POST', '/' . self::REST_NAMESPACE . '/products');
+                $inner->set_header('content-type', 'application/json');
                 $inner->set_body(wp_json_encode($args));
                 $result = self::create_product($inner);
                 break;
