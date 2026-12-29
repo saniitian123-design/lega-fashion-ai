@@ -83,7 +83,7 @@ Build output: `artifacts/lega-fashion/dist/public`
 
 A GitHub Actions workflow is also included to type-check, build and package static files. A successful workflow run still needs to be observed.
 
-## Real product and marketplace data
+## Real WooCommerce product data
 
 Create/publish genuine WooCommerce products with:
 - Correct name, description and original product photography
@@ -95,9 +95,7 @@ Create/publish genuine WooCommerce products with:
 
 An import header template is available at `woocommerce-import-template.csv`.
 
-Add only verified public customer-facing Flipkart URLs in `src/lib/flipkart-links.ts`, mapped to the exact WooCommerce SKU. Never use Seller Hub dashboard URLs. Amazon buttons remain disabled until public Amazon product listings exist.
 
-- Existing Seller Hub SKUs previously identified for the LEGA handbag catalogue: `LEGA-HB-0005` (yellow handbag), `LEGA-HB-69` (brown/black handbag), and `LEGA-HB-0007` (maroon/red handbag). Their exact public customer-facing Flipkart product URLs were not available in the prior checkout discussion or public search, so no Flipkart buttons are enabled for them yet. Do not guess URLs from SKU names.
 
 
 ## Launch checklist
@@ -107,7 +105,6 @@ Add only verified public customer-facing Flipkart URLs in `src/lib/flipkart-link
 3. Create and verify `preview.legafashion.com`.
 4. Confirm the same-origin `/api/store/products?per_page=1` proxy returns WooCommerce JSON.
 5. Add actual LEGA products, images, prices, SKUs and stock.
-6. Add verified Flipkart links.
 7. Test product listing, product page, cart, checkout, taxes, shipping, payment success/failure, order emails, cancellations and refunds.
 8. Test mobile, desktop, SSL, SEO and all client-side routes.
 9. Only after successful tests and backup, promote the preview storefront to `legafashion.com`.
@@ -135,8 +132,6 @@ UPI is not assumed from an ordinary UPI ID. Configure a supported UPI payment ga
 
 ## Customer checkout and payment setup
 
-- The customer purchase button on LEGA collection cards opens the matching WooCommerce product permalink. The customer completes the order through the LEGA WooCommerce cart and checkout; a Flipkart purchase button is shown only for an exact verified public Flipkart listing URL mapped to that product's WooCommerce SKU.
-- Do not map Seller Hub dashboard URLs, generic Flipkart search results, or a listing for a different size/colour variant. Add the exact public listing URL to `src/lib/flipkart-links.ts` only after matching the SKU and variant.
 - Use the merchant UPI VPA supplied privately by the owner when configuring a supported WooCommerce UPI payment gateway/provider. Do not commit the VPA or gateway credentials to this public repository. Do not treat a static UPI QR or a payment screenshot as order confirmation; the gateway must return a verified payment result to WooCommerce.
 - Keep Cash on Delivery as a separate WooCommerce payment method. The optional plugin at `wordpress/lega-cod-per-item-fee.php` adds ₹10 for each product unit in the cart only when COD is selected. Example: quantity 1 = ₹10; quantity 3 = ₹30. It does not add the fee for prepaid/UPI orders.
 - Install the COD plugin only on the WooCommerce backend at `shop.legafashion.com`: copy the PHP file into `wp-content/plugins/lega-cod-per-item-fee/lega-cod-per-item-fee.php`, then activate **LEGA COD Per-Item Fee** in WordPress → Plugins. Test quantity changes, switching between COD and prepaid methods, cart refresh, checkout blocks/classic checkout, taxes and refunds before launch. Confirm the GST treatment of the fee with the accountant before activation.
@@ -145,7 +140,7 @@ UPI is not assumed from an ordinary UPI ID. Configure a supported UPI payment ga
 ## Fulfilment and catalogue operations
 
 - Initial launch catalogue target: 100 genuine products across LEGA categories. The previous nine generic/test products are not approved inventory and must not be promoted as LEGA stock.
-- Known dispatch locations: Delhi and Tufanganj, Cooch Behar, PIN 736160. Configure shipping zones, pickup/warehouse origin, serviceability, package weights and delivery rates in WooCommerce and Flipkart Seller Hub before enabling checkout for those destinations.
+- Dispatch origin: Delhi only. Do not configure any secondary pickup or warehouse location. In WooCommerce → Settings → Shipping, create a Delhi-only shipping zone for Delhi (NCT) / the Delhi PIN codes served by the selected courier. Set the shipping origin/pickup address to the verified Delhi dispatch address, add the chosen courier or flat-rate method, and enter accurate product weights and dimensions. Leave all other locations without a shipping method until expansion. Test a serviceable Delhi PIN code and an out-of-zone PIN code before enabling checkout.
 - The private product workspace at `/admin/catalog` can create draft products, update price/name/status/stock and remove products through server-side WooCommerce credentials. Keep the admin token and WooCommerce REST credentials in Hostinger runtime environment variables only.
 
 
