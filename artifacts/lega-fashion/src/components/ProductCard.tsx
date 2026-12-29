@@ -38,8 +38,10 @@ export function ProductCard({
 
   return (
     <motion.article
-      whileHover={{ y: -5 }}
-      className="group relative flex flex-col bg-card border border-border hover:border-primary/50 hover:shadow-[0_0_30px_rgba(212,175,55,0.15)] transition-all duration-500 overflow-hidden"
+      whileHover={{ y: -8, rotateX: 1.5, rotateY: -1.5, scale: 1.012 }}
+      transition={{ type: "spring", stiffness: 210, damping: 19 }}
+      style={{ transformStyle: "preserve-3d" }}
+      className="group relative flex flex-col bg-card border border-border hover:border-primary/60 hover:shadow-[0_28px_65px_rgba(0,0,0,0.24),0_0_28px_rgba(212,175,55,0.12)] transition-colors duration-500 overflow-hidden [transform-style:preserve-3d]"
       aria-labelledby={`product-${id}`}
     >
       <div className="relative aspect-[3/4] overflow-hidden bg-secondary/30">
@@ -47,7 +49,7 @@ export function ProductCard({
           src={image}
           alt={name}
           loading="lazy"
-          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.075]"
         />
 
         {tier && (
