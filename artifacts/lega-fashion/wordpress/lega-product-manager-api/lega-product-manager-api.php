@@ -136,9 +136,9 @@ final class LEGA_Product_Manager_API {
             'description' => $product->get_description(),
             'short_description' => $product->get_short_description(),
             'permalink' => get_permalink($product->get_id()),
-            'images' => array_map(function($image_id) {
+            'images' => array_values(array_map(function($image_id) {
                 return array('id' => $image_id, 'src' => wp_get_attachment_url($image_id), 'alt' => get_post_meta($image_id, '_wp_attachment_image_alt', true));
-            }, $product->get_gallery_image_ids() ? array_merge(array($product->get_image_id()), $product->get_gallery_image_ids()) : array_filter(array($product->get_image_id()))),
+            }, array_filter(array_merge(array($product->get_image_id()), $product->get_gallery_image_ids())))),
             'categories' => array_map(function($term_id) {
                 $term = get_term($term_id, 'product_cat');
                 return $term && !is_wp_error($term) ? array('id' => $term->term_id, 'name' => $term->name, 'slug' => $term->slug) : null;
