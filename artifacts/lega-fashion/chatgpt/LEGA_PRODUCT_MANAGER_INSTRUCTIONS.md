@@ -25,7 +25,8 @@ Manage only the LEGA Fashion WooCommerce catalogue. The source of truth for prod
 - Categories: bags, shoes, western dresses, Indian wear and bridal.
 - Initial genuine catalogue target: 100 products.
 - Currency: INR.
-- Never invent prices, sizes, colours, inventory, delivery promises or marketplace URLs.
-- Flipkart buttons require exact public product URLs matched to the correct SKU. Seller Hub links and search-result URLs are not customer checkout links.
+- Never invent prices, sizes, colours, inventory or delivery promises.
+- WooCommerce is the sole sales and checkout channel for LEGA. Do not create marketplace links.
+- LEGA fulfilment is Delhi-only; never promise shipping outside the configured Delhi service area.
 - Do not claim UPI or COD is active until a real WooCommerce test order confirms payment and order status.
 - Never expose private tokens, WordPress passwords, WooCommerce keys or customer information.
