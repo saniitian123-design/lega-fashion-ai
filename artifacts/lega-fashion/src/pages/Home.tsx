@@ -47,18 +47,42 @@ export default function Home() {
           transition={{ duration: 1.05, ease: [0.16, 1, 0.3, 1] }}
           className="mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-10"
         >
-          <div className="relative overflow-hidden border border-[#c9a65b]/25 bg-[#17110b] shadow-[0_35px_100px_rgba(0,0,0,.55)]">
-            <img
-              src="/images/lega-homepage-model-banner.webp"
-              alt="LEGA Fashion campaign — the LEGA woman in the signature floral look"
-              fetchPriority="high"
-              decoding="async"
-              className="block h-auto w-full object-cover"
-              onError={(event) => {
-                event.currentTarget.src = "/images/dress-featured.png";
-              }}
-            />
-            <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-[#d9bb74]/15" />
+          <div className="grid overflow-hidden border border-[#c9a65b]/25 bg-[#100d09] shadow-[0_35px_100px_rgba(0,0,0,.55)] lg:grid-cols-[1.02fr_.98fr]">
+            <div className="relative min-h-[520px] overflow-hidden bg-[#17110b] sm:min-h-[680px]">
+              <img
+                src="/images/lega-signature-model.webp"
+                alt="The LEGA woman — signature floral dress campaign"
+                fetchPriority="high"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover object-[center_24%]"
+                onError={(event) => {
+                  event.currentTarget.src = "/images/dress-featured.png";
+                }}
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/5" />
+              <span className="absolute bottom-6 left-6 text-[9px] uppercase tracking-[.32em] text-white/85 sm:bottom-9 sm:left-9">The LEGA woman · Signature campaign</span>
+            </div>
+            <div className="relative flex min-h-[420px] flex-col justify-center overflow-hidden px-7 py-14 sm:px-12 lg:px-14">
+              <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full border border-[#c9a65b]/15" />
+              <div className="pointer-events-none absolute -right-10 -top-10 h-52 w-52 rounded-full border border-[#c9a65b]/10" />
+              <p className="relative mb-5 text-[9px] uppercase tracking-[.38em] text-[#c9a65b]">The new LEGA editorial</p>
+              <h1 className="relative max-w-xl font-serif text-6xl font-light leading-[.92] tracking-[-.045em] text-[#f5efe4] sm:text-7xl xl:text-[5.8rem]">
+                Elegance
+                <span className="block italic text-[#c9a65b]">in motion.</span>
+              </h1>
+              <p className="relative mt-7 max-w-md text-sm leading-7 text-[#d8cdbb]/70">
+                A considered world of bags, shoes and clothing. Discover pieces that make the everyday feel extraordinary.
+              </p>
+              <div className="relative mt-9 flex flex-wrap gap-3 text-[9px] uppercase tracking-[.18em] text-[#e8d5ad]">
+                <span className="border-r border-[#c9a65b]/35 pr-4">Bags</span>
+                <span className="border-r border-[#c9a65b]/35 pr-4">Shoes</span>
+                <span className="border-r border-[#c9a65b]/35 pr-4">Western dresses</span>
+                <span>Indian wear</span>
+              </div>
+              <div className="relative mt-10 flex items-center gap-3 text-[9px] uppercase tracking-[.22em] text-[#c9a65b]">
+                <span className="h-px w-10 bg-[#c9a65b]/70" /> Live everyday with glamour and authenticity
+              </div>
+            </div>
           </div>
         </motion.div>
         <div className="mx-auto flex max-w-[1600px] flex-col items-center justify-between gap-5 px-5 py-8 sm:flex-row sm:px-8 lg:px-14">
