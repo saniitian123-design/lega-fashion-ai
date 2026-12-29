@@ -386,4 +386,94 @@ final class LEGA_Product_Manager_API {
     }
 }
 
+
+
+    private static function mcp_tools() {
+        $empty = array('type' => 'object', 'properties' => (object) array());
+        return array(
+            array('name' => 'list_lega_products', 'description' => 'Search real WooCommerce products with LEGA- SKUs. Use before every update or removal.', 'inputSchema' => array('type' => 'object', 'properties' => array('search' => array('type' => 'string'), 'per_page' => array('type' => 'integer', 'minimum' => 1, 'maximum' => 100)))),
+            array('name' => 'list_lega_categories', 'description' => 'Return real WooCommerce category IDs. Call before creating a product.', 'inputSchema' => $empty),
+            array('name' => 'get_lega_product', 'description' => 'Read one product by ID. Only LEGA- SKUs are returned.', 'inputSchema' => array('type' => 'object', 'properties' => array('product_id' => array('type' => 'integer', 'minimum' => 1)), 'required' => array('product_id'))),
+            array('name' => 'add_lega_product', 'description' => 'Create a real WooCommerce product. Requires unique LEGA- SKU, exact INR price and category ID. Defaults to draft and out of stock. Never invent product details.', 'inputSchema' => array('type' => 'object', 'properties' => array('name' => array('type' => 'string', 'minLength' => 1, 'maxLength' => 180), 'sku' => array('type' => 'string', 'pattern' => '^LEGA-'), 'regular_price' => array('type' => 'string'), 'category_id' => array('type' => 'integer', 'minimum' => 1), 'description' => array('type' => 'string'), 'short_description' => array('type' => 'string'), 'stock_quantity' => array('type' => 'integer', 'minimum' => 0), 'status' => array('type' => 'string', 'enum' => array('draft', 'publish')), 'media_id' => array('type' => 'integer')), 'required' => array('name', 'sku', 'regular_price', 'category_id'))),
+            array('name' => 'update_lega_product', 'description' => 'Update after reading and matching exact SKU. Supports name, price, descriptions, stock, status, category and image. SKU is immutable.', 'inputSchema' => array('type' => 'object', 'properties' => array('product_id' => array('type' => 'integer', 'minimum' => 1), 'name' => array('type' => 'string'), 'regular_price' => array('type' => 'string'), 'description' => array('type' => 'string'), 'short_description' => array('type' => 'string'), 'stock_quantity' => array('type' => 'integer', 'minimum' => 0), 'stock_status' => array('type' => 'string', 'enum' => array('instock', 'outofstock', 'onbackorder')), 'status' => array('type' => 'string', 'enum' => array('draft', 'publish', 'private')), 'category_id' => array('type' => 'integer'), 'media_id' => array('type' => 'integer')), 'required' => array('product_id'))),
+            array('name' => 'upload_lega_product_image', 'description' => 'Upload a real JPEG, PNG or WebP image (maximum 4 MB) to WordPress Media Library. Returns real media ID and URL.', 'inputSchema' => array('type' => 'object', 'properties' => array('filename' => array('type' => 'string'), 'mime_type' => array('type' => 'string', 'enum' => array('image/jpeg', 'image/png', 'image/webp')), 'base64_data' => array('type' => 'string', 'description' => 'Base64 image bytes without data URI prefix.')), 'required' => array('filename', 'mime_type', 'base64_data'))),
+            array('name' => 'remove_lega_product', 'description' => 'Move an exact LEGA product to reversible WordPress trash. First show exact name and SKU and obtain explicit owner confirmation.', 'inputSchema' => array('type' => 'object', 'properties' => array('product_id' => array('type' => 'integer', 'minimum' => 1), 'confirm_exact_product' => array('type' => 'boolean', 'const' => true)), 'required' => array('product_id', 'confirm_exact_product'))),
+        );
+    }
+
+    private static function mcp_result($value) {
+        if (is_wp_error($value)) return array('isError' => true, 'content' => array(array('type' => 'text', 'text' => $value->get_error_message())));
+        if ($value instanceof WP_REST_Response) {
+            $status = $value->get_status();
+            $value = $value->get_data();
+            if ($status >= 400) return array('isError' => true, 'content' => array(array('type' => 'text', 'text' => wp_json_encode($value))));
+        }
+        return array('content' => array(array('type' => 'text', 'text' => wp_json_encode($value))), 'structuredContent' => is_array($value) ? $value : array('result' => $value));
+    }
+
+    public static function mcp_endpoint($request) {
+        $body = $request->get_json_params();
+        $id = is_array($body) ? ($body['id'] ?? null) : null;
+        $method = is_array($body) ? (string) ($body['method'] ?? '') : '';
+        if ($method === 'notifications/initialized' || $method === 'notifications/cancelled') return new WP_REST_Response(null, 202);
+        if ($method === 'ping') return rest_ensure_response(array('jsonrpc' => '2.0', 'id' => $id, 'result' => (object) array()));
+        if ($method === 'initialize') return rest_ensure_response(array('jsonrpc' => '2.0', 'id' => $id, 'result' => array('protocolVersion' => '2025-03-26', 'capabilities' => array('tools' => array('listChanged' => false)), 'serverInfo' => array('name' => 'lega-fashion-product-manager', 'version' => '1.0.0'), 'instructions' => 'Manage only real LEGA Fashion WooCommerce products with LEGA- SKUs. Read exact SKU before updates. New products default to draft and out of stock. Never invent details. Removal is reversible trash and requires explicit owner confirmation.')));
+        if ($method === 'tools/list') return rest_ensure_response(array('jsonrpc' => '2.0', 'id' => $id, 'result' => array('tools' => self::mcp_tools())));
+        if ($method !== 'tools/call') return rest_ensure_response(array('jsonrpc' => '2.0', 'id' => $id, 'error' => array('code' => -32601, 'message' => 'Method not found.')));
+
+        $params = is_array($body['params'] ?? null) ? $body['params'] : array();
+        $name = sanitize_key($params['name'] ?? '');
+        $args = is_array($params['arguments'] ?? null) ? $params['arguments'] : array();
+        $result = null;
+        switch ($name) {
+            case 'list_lega_products':
+                $inner = new WP_REST_Request('GET', '/' . self::REST_NAMESPACE . '/products');
+                $inner->set_param('per_page', min(100, max(1, (int) ($args['per_page'] ?? 100))));
+                if (!empty($args['search'])) $inner->set_param('search', sanitize_text_field($args['search']));
+                $result = self::list_products($inner);
+                break;
+            case 'list_lega_categories':
+                $result = self::categories();
+                break;
+            case 'get_lega_product':
+                $product_id = absint($args['product_id'] ?? 0);
+                $inner = new WP_REST_Request('GET', '/' . self::REST_NAMESPACE . '/products/' . $product_id);
+                $inner->set_param('id', $product_id);
+                $result = self::get_product($inner);
+                break;
+            case 'add_lega_product':
+                $inner = new WP_REST_Request('POST', '/' . self::REST_NAMESPACE . '/products');
+                $inner->set_body(wp_json_encode($args));
+                $result = self::create_product($inner);
+                break;
+            case 'update_lega_product':
+                $product_id = absint($args['product_id'] ?? 0);
+                unset($args['product_id']);
+                $inner = new WP_REST_Request('PATCH', '/' . self::REST_NAMESPACE . '/products/' . $product_id);
+                $inner->set_param('id', $product_id);
+                $inner->set_body(wp_json_encode($args));
+                $result = self::update_product($inner);
+                break;
+            case 'upload_lega_product_image':
+                $inner = new WP_REST_Request('POST', '/' . self::REST_NAMESPACE . '/media');
+                $inner->set_body(wp_json_encode($args));
+                $result = self::upload_media($inner);
+                break;
+            case 'remove_lega_product':
+                if (($args['confirm_exact_product'] ?? false) !== true) {
+                    $result = new WP_Error('lega_confirmation_required', 'Explicit confirmation for the exact product is required.', array('status' => 400));
+                    break;
+                }
+                $product_id = absint($args['product_id'] ?? 0);
+                $inner = new WP_REST_Request('DELETE', '/' . self::REST_NAMESPACE . '/products/' . $product_id);
+                $inner->set_param('id', $product_id);
+                $inner->set_param('confirm', 'true');
+                $result = self::trash_product($inner);
+                break;
+            default:
+                return rest_ensure_response(array('jsonrpc' => '2.0', 'id' => $id, 'error' => array('code' => -32602, 'message' => 'Unknown LEGA Product Manager tool.')));
+        }
+        return rest_ensure_response(array('jsonrpc' => '2.0', 'id' => $id, 'result' => self::mcp_result($result)));
+    }
+
 LEGA_Product_Manager_API::boot();
