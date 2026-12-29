@@ -20,7 +20,7 @@ final class LEGA_Product_Manager_API {
     }
 
     public static function register_routes() {
-        register_rest_route(self::REST_NAMESPACE, '/health', array(
+        register_rest_route(self::REST_NAMESPACE, '/mcp', array(\n            'methods' => WP_REST_Server::CREATABLE,\n            'callback' => array(__CLASS__, 'mcp_endpoint'),\n            'permission_callback' => array(__CLASS__, 'authorize'),\n        ));\n\n        register_rest_route(self::REST_NAMESPACE, '/health', array(
             'methods' => WP_REST_Server::READABLE,
             'callback' => array(__CLASS__, 'health'),
             'permission_callback' => '__return_true',
