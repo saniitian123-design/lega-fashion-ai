@@ -31,7 +31,7 @@ export function Navbar() {
       <div className="hidden border-b border-[#b99542]/15 bg-[#100e0b] sm:block">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-2 text-[9px] uppercase tracking-[0.17em] text-white/50">
           <span>A BharatGlobalX brand</span>
-          <span className="text-[#d8b65f]">New Collection · The LEGA Edit</span>
+          <span aria-hidden="true" className="hidden text-[#d8b65f] sm:inline"> </span>
           <a href="mailto:care@legafashion.com" className="transition hover:text-[#e3c56d]">care@legafashion.com</a>
         </div>
       </div>
