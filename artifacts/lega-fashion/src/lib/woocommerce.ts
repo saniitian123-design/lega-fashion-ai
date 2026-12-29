@@ -65,9 +65,34 @@ export function matchesStoreCategory(
 }
 
 export async function fetchStoreProducts(category?: string): Promise<WooCommerceProduct[]> {
-  // Fetch the public catalogue once, then match LEGA collection labels against
-  // the existing WooCommerce category slugs/names on the client.
-  const params = new URLSearchParams({ per_page: "100" });
+  // The public storefront is gated by a private-to-the-business approval tag.
+  // A product must be explicitly published through the LEGA Product Manager
+  // before it can enter the public catalogue; a LEGA SKU alone is not enough.
+  const tagsResponse = await fetch(`${storeApiBase}/products/tags?search=LEGA%20Approved&per_page=100`, {
+    headers: { Accept: "application/json" },
+  });
+
+  if (!tagsResponse.ok) {
+    throw new Error(`The LEGA catalogue approval status could not be checked (HTTP ${tagsResponse.status}).`);
+  }
+
+  const tagsData: unknown = await tagsResponse.json();
+  if (!Array.isArray(tagsData)) {
+    throw new Error("WooCommerce returned an unexpected product-tag response.");
+  }
+
+  const approvedTag = (tagsData as Array<{ id: number; slug: string }>).find(
+    (tag) => tag.slug === "lega-approved",
+  );
+
+  // No approval tag means no customer-facing products. Never fall back to
+  // displaying every published LEGA SKU.
+  if (!approvedTag) return [];
+
+  const params = new URLSearchParams({
+    per_page: "100",
+    tag: String(approvedTag.id),
+  });
 
   const response = await fetch(`${storeApiBase}/products?${params.toString()}`, {
     headers: { Accept: "application/json" },
