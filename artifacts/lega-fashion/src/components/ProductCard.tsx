@@ -65,9 +65,11 @@ export function ProductCard({
             {isInStock ? "Available" : "Out of stock"}
           </span>
         </div>
+        <div className="pointer-events-none absolute inset-3 border border-white/0 transition-all duration-700 group-hover:border-primary/45" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/25 to-transparent opacity-60" />
       </div>
 
-      <div className="p-5 flex flex-col flex-1">
+      <div className="p-5 flex flex-col flex-1 [transform:translateZ(16px)]">
         {category && (
           <span className="text-xs text-muted-foreground tracking-widest uppercase mb-1">
             {category}
