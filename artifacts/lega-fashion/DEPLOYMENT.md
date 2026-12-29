@@ -100,6 +100,8 @@ An import header template is available at `woocommerce-import-template.csv`.
 
 ## Launch checklist
 
+**Launch scope locked:** WooCommerce only; dispatch from Delhi only; no marketplace integrations.
+
 1. Full backup of current WordPress source and current live frontend.
 2. Create and verify `shop.legafashion.com`.
 3. Create and verify `preview.legafashion.com`.
