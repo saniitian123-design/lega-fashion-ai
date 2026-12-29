@@ -50,7 +50,7 @@ export default function Home() {
           <div className="grid overflow-hidden border border-[#c9a65b]/25 bg-[#100d09] shadow-[0_35px_100px_rgba(0,0,0,.55)] lg:grid-cols-[1.02fr_.98fr]">
             <div className="relative min-h-[620px] overflow-hidden bg-[#17110b] sm:min-h-[760px]">
               <img
-                src="/images/lega-model-1.webp?v=20261229-4"
+                src="/images/lega-model-1.webp?v=20261229-5"
                 alt="The LEGA woman — signature floral dress campaign"
                 fetchPriority="high"
                 decoding="async"
