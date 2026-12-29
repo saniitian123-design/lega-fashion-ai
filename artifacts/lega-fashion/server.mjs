@@ -83,6 +83,35 @@ async function wooRequest(apiPath, method = "GET", body) {
   return { response, data };
 }
 
+
+async function getApprovedProductTagId() {
+  const lookup = await wooRequest("/products/tags?search=LEGA%20Approved&per_page=100");
+  if (!lookup.response.ok || !Array.isArray(lookup.data)) {
+    throw new Error("Could not verify the LEGA Approved catalogue tag.");
+  }
+  const existing = lookup.data.find((tag) => tag.slug === "lega-approved");
+  if (existing) return Number(existing.id);
+
+  const created = await wooRequest("/products/tags", "POST", {
+    name: "LEGA Approved",
+    slug: "lega-approved",
+  });
+  if (!created.response.ok || !created.data?.id) {
+    throw new Error("Could not create the LEGA Approved catalogue tag.");
+  }
+  return Number(created.data.id);
+}
+
+async function setApprovalTagForStatus(body, status, existingTags = []) {
+  const tagId = await getApprovedProductTagId();
+  const ids = existingTags.map((tag) => Number(tag.id)).filter(Number.isInteger);
+  const supplied = Array.isArray(body.tags) ? body.tags.map((tag) => Number(tag.id)).filter(Number.isInteger) : ids;
+  const withoutApproval = supplied.filter((id) => id !== tagId);
+  body.tags = status === "publish"
+    ? [...withoutApproval, tagId].map((id) => ({ id }))
+    : withoutApproval.map((id) => ({ id }));
+}
+
 async function proxyStoreApi(req, res, requestUrl) {
   if (req.method !== "GET" && req.method !== "HEAD") {
     sendJson(res, 405, { message: "Method Not Allowed" }, { Allow: "GET, HEAD" });
@@ -202,6 +231,7 @@ async function proxyWooAdmin(req, res, requestUrl, chatgptMode) {
       }
       const validation = validateProductBody(body, chatgptMode, false);
       if (validation) { sendJson(res, 400, { message: validation }); return; }
+      if (body.status) await setApprovalTagForStatus(body, body.status);
       const { response, data } = await wooRequest("/products", "POST", body);
       sendJson(res, response.status, data);
       return;
@@ -235,6 +265,14 @@ async function proxyWooAdmin(req, res, requestUrl, chatgptMode) {
       const validation = validateProductBody(body, chatgptMode, false);
       if (validation) { sendJson(res, 400, { message: validation }); return; }
       delete body.category_id;
+      if (body.status) {
+        const current = await wooRequest("/products/" + productMatch[1]);
+        if (!current.response.ok || !isLegaSku(current.data)) {
+          sendJson(res, 404, { message: "That product is not an approved LEGA SKU, or it could not be found." });
+          return;
+        }
+        await setApprovalTagForStatus(body, body.status, current.data.tags || []);
+      }
       const { response, data } = await wooRequest("/products/" + productMatch[1], "PUT", body);
       sendJson(res, response.status, data);
       return;
