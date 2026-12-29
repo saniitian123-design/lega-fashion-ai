@@ -54,3 +54,18 @@ The WordPress API includes a media upload endpoint that accepts base64 JPEG, PNG
 - No private token has been created or stored.
 - No ChatGPT MCP app is connected.
 - The production customer domain remains untouched.
+
+
+## Current MCP backend source
+
+The current backend implementation is the WordPress plugin at:
+`wordpress/lega-product-manager-api/lega-product-manager-api.php`
+
+It exposes the authenticated MCP endpoint:
+`https://YOUR-WOOCOMMERCE-HOST/wp-json/lega-product-manager/v1/mcp`
+
+After the plugin is installed and its token is stored in `wp-config.php`, the MCP endpoint exposes tools to list/search products, list categories, read one product, add a product, update a product, upload a real product photo to WordPress Media Library, and move a product to reversible trash after exact confirmation.
+
+This MCP endpoint is a new implementation in the repository; it has not yet been installed or live-tested on the owner's WooCommerce site. Do not claim ChatGPT can use it until the plugin is installed, health-checked, and the ChatGPT app connection is actually available.
+
+Current OpenAI Help Center availability: custom MCP server connections are documented for ChatGPT Business and Enterprise/Edu workspaces. The owner's current personal ChatGPT Go plan is not listed as eligible. A public app-directory submission is a separate process and does not guarantee approval or Go availability. Do not ask the owner to upgrade as a prerequisite; keep the lower-cost WordPress backend route ready and explain the limitation honestly.
