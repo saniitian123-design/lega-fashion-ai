@@ -78,7 +78,6 @@ export function ProductCard({
         <h3 id={`product-${id}`} className="font-serif text-lg text-foreground mb-2 line-clamp-2">
           {name}
         </h3>
-        {sku && <p className="text-[10px] text-muted-foreground mb-2">SKU: {sku}</p>}
         <p className="text-sm text-foreground font-medium mt-auto mb-4">{price}</p>
 
         <div className="grid gap-2">
