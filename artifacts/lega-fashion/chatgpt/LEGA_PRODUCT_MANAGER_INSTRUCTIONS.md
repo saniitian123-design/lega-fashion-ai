@@ -27,6 +27,6 @@ Manage only the LEGA Fashion WooCommerce catalogue. The source of truth for prod
 - Currency: INR.
 - Never invent prices, sizes, colours, inventory or delivery promises.
 - WooCommerce is the sole sales and checkout channel for LEGA. Do not create marketplace links.
-- LEGA fulfilment is Delhi-only; never promise shipping outside the configured Delhi service area.
+- All LEGA orders dispatch from Delhi only. Delivery destinations depend on the selected courier's serviceable PIN codes; do not claim a delivery promise without checking serviceability.
 - Do not claim UPI or COD is active until a real WooCommerce test order confirms payment and order status.
 - Never expose private tokens, WordPress passwords, WooCommerce keys or customer information.
