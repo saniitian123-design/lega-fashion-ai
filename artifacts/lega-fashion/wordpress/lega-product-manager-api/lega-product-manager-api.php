@@ -56,7 +56,7 @@ final class LEGA_Product_Manager_API {
                 'permission_callback' => array(__CLASS__, 'authorize'),
             ),
             array(
-                'methods' => 'PATCH, PUT',
+                'methods' => array('PATCH', 'PUT'),
                 'callback' => array(__CLASS__, 'update_product'),
                 'permission_callback' => array(__CLASS__, 'authorize'),
             ),
