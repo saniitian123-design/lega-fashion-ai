@@ -11,7 +11,6 @@ import { useStoreProducts } from "@/hooks/useStoreProducts";
 import {
   formatStorePrice, productCategory, productImage, type WooCommerceProduct,
 } from "@/lib/woocommerce";
-import { getFlipkartProductButtonLabel, getFlipkartProductUrl } from "@/lib/flipkart-links";
 
 const collections = [
   { title: "Bags", kicker: "Objects of desire", image: "/images/bags-featured.png", href: "/bags", icon: ShoppingBag, number: "01" },
@@ -299,8 +298,6 @@ function HomeStoreProduct({ product }: { product: WooCommerceProduct }) {
       price={formatStorePrice(product)}
       category={productCategory(product)}
       permalink={product.permalink}
-      flipkartUrl={getFlipkartProductUrl(product.sku, product.name)}
-      flipkartLabel={getFlipkartProductButtonLabel(product.sku)}
       isInStock={product.is_in_stock !== false}
       sku={product.sku}
     />
