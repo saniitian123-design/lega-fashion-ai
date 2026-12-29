@@ -46,11 +46,11 @@ First call categories and select the correct category ID. If a new image is bein
 }
 ```
 
-## Security and limitations
+## ChatGPT conversational product management (MCP)\n\nThe plugin now exposes a stateless MCP endpoint at:\n`https://YOUR-WOOCOMMERCE-HOST/wp-json/lega-product-manager/v1/mcp`\n\nConnect it only after installing and activating the plugin, configuring `LEGA_PRODUCT_MANAGER_TOKEN` in `wp-config.php`, and confirming the health endpoint. Use Bearer authentication with that token. The MCP tools support listing products/categories, reading one product, adding a product, updating a product, uploading a real product image to Media Library, and moving a product to reversible trash after explicit confirmation.\n\nChatGPT custom MCP connections are currently documented for Business and Enterprise/Edu workspaces, not personal ChatGPT Go accounts. This code therefore prepares the backend but does not make this current Go chat able to call it. Public app-directory distribution would require a separate app submission and OpenAI approval; availability to Go users is not guaranteed. Do not use the retired GPT Actions setup as a workaround.\n\n## Security and limitations
 
 - The token is stored in `wp-config.php`, not in the plugin source.
 - Requests use constant-time token comparison.
 - The API only lists, reads, updates and trashes products whose existing SKU starts with `LEGA-`. New products must also use a unique `LEGA-` SKU.
 - Delete moves a product to trash; it does not permanently erase it.
 - Images must be genuine JPEG, PNG or WebP files. The API validates the actual image contents and limits uploads to 4 MB.
-- This API is a backend foundation. It is not yet connected to this user's ChatGPT Go account. OpenAI retired custom GPTs on December 11, 2026; custom MCP server connections are currently documented for Business and Enterprise/Edu workspaces, not personal Go accounts. Do not configure the old GPT Action as the production integration. See the root `chatgpt/README.md` for the current ChatGPT connection path and account limitation.
+- This API is a backend foundation and is not yet installed on the live WooCommerce site or connected to the owner's ChatGPT account. See the ChatGPT conversational product management section above for current plan limitations.
