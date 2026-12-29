@@ -27,7 +27,6 @@ export function ProductCard({
   flipkartUrl,
   flipkartLabel,
   isInStock = true,
-  sku,
 }: ProductCardProps) {
   const tierClass =
     tier === "HIGH LUXURY"
