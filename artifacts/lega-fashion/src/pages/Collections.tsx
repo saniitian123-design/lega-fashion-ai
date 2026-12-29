@@ -9,7 +9,6 @@ import {
   matchesStoreCategory,
   type WooCommerceProduct,
 } from "@/lib/woocommerce";
-import { getFlipkartProductButtonLabel, getFlipkartProductUrl } from "@/lib/flipkart-links";
 
 const filters = ["All", "Dresses", "Shoes", "Bags", "Bridal"];
 
@@ -29,8 +28,6 @@ function StoreProduct({ product }: { product: WooCommerceProduct }) {
       price={formatStorePrice(product)}
       category={productCategory(product)}
       permalink={product.permalink}
-      flipkartUrl={getFlipkartProductUrl(product.sku, product.name)}
-      flipkartLabel={getFlipkartProductButtonLabel(product.sku)}
       isInStock={product.is_in_stock !== false}
       sku={product.sku}
     />
