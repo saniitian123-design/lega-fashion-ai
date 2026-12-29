@@ -46,7 +46,16 @@ First call categories and select the correct category ID. If a new image is bein
 }
 ```
 
-## ChatGPT conversational product management (MCP)\n\nThe plugin now exposes a stateless MCP endpoint at:\n`https://YOUR-WOOCOMMERCE-HOST/wp-json/lega-product-manager/v1/mcp`\n\nConnect it only after installing and activating the plugin, configuring `LEGA_PRODUCT_MANAGER_TOKEN` in `wp-config.php`, and confirming the health endpoint. Use Bearer authentication with that token. The MCP tools support listing products/categories, reading one product, adding a product, updating a product, uploading a real product image to Media Library, and moving a product to reversible trash after explicit confirmation.\n\nChatGPT custom MCP connections are currently documented for Business and Enterprise/Edu workspaces, not personal ChatGPT Go accounts. This code therefore prepares the backend but does not make this current Go chat able to call it. Public app-directory distribution would require a separate app submission and OpenAI approval; availability to Go users is not guaranteed. Do not use the retired GPT Actions setup as a workaround.\n\n## Security and limitations
+## ChatGPT conversational product management (MCP)
+
+The plugin now exposes a stateless MCP endpoint at:
+`https://YOUR-WOOCOMMERCE-HOST/wp-json/lega-product-manager/v1/mcp`
+
+Connect it only after installing and activating the plugin, configuring `LEGA_PRODUCT_MANAGER_TOKEN` in `wp-config.php`, and confirming the health endpoint. Use Bearer authentication with that token. The MCP tools support listing products/categories, reading one product, adding a product, updating a product, uploading a real product image to Media Library, and moving a product to reversible trash after explicit confirmation.
+
+ChatGPT custom MCP connections are currently documented for Business and Enterprise/Edu workspaces, not personal ChatGPT Go accounts. This code therefore prepares the backend but does not make this current Go chat able to call it. Public app-directory distribution would require a separate app submission and OpenAI approval; availability to Go users is not guaranteed. Do not use the retired GPT Actions setup as a workaround.
+
+## Security and limitations
 
 - The token is stored in `wp-config.php`, not in the plugin source.
 - Requests use constant-time token comparison.
