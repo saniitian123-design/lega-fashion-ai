@@ -161,3 +161,22 @@ The GPT Action server URL currently defaults to `https://preview.legafashion.com
 The ChatGPT Action can list LEGA products, list categories, add products, update products, and move products to WooCommerce trash. It can only manage products whose SKU begins `LEGA-`; new products default to Draft and Out of stock. Delete requires explicit confirmation and is reversible trash, not permanent deletion.
 
 Important: ordinary ChatGPT conversations cannot call arbitrary private endpoints unless the private GPT Action is connected. The one-time custom GPT Action setup is required; after that, the owner can manage products by natural-language instructions inside that private GPT.
+
+
+## ChatGPT product-management MCP endpoint
+
+The WordPress plugin `wordpress/lega-product-manager-api/lega-product-manager-api.php` now exposes a stateless authenticated MCP endpoint at:
+
+`https://YOUR-WOOCOMMERCE-HOST/wp-json/lega-product-manager/v1/mcp`
+
+The endpoint provides natural-language tool actions for listing/searching LEGA products, listing categories, reading a product, adding a product, updating product details and stock, uploading a real image to WordPress Media Library, and moving a product to reversible trash after explicit confirmation.
+
+Before connecting:
+1. Install and activate the WordPress plugin on the actual WooCommerce site.
+2. Add a unique 64-character `LEGA_PRODUCT_MANAGER_TOKEN` to that site's `wp-config.php`.
+3. Confirm `/wp-json/lega-product-manager/v1/health` reports WooCommerce active and token configured.
+4. Connect the MCP endpoint using Bearer authentication only on a ChatGPT plan/workspace that supports custom MCP connections.
+
+This is backend code only at present. The plugin has not yet been installed on the live store, no token has been created, and no MCP client has been connected. The owner's current ChatGPT Go plan is not listed among the plans that OpenAI currently documents for custom MCP connections. Do not represent the current chat as already connected or promise availability through the public app directory.
+
+All product writes must use the actual owner-supplied product name, SKU, price, category, stock and image. New products default to draft and out of stock. Product removal is reversible trash, never permanent deletion.
