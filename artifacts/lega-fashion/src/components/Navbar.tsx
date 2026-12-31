@@ -27,7 +27,7 @@ export function Navbar() {
         <Link href="/">
           <span className="flex items-center cursor-pointer group" aria-label="LEGA Fashion home">
             <img
-              src="/images/lega-logo.svg"
+              src="/images/lega-logo.png"
               alt="LEGA — Live Everyday With Glamour And Authenticity"
               className="h-14 w-14 sm:h-16 sm:w-16 object-contain transition-transform duration-300 group-hover:scale-105"
               fetchPriority="high"
