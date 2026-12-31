@@ -43,7 +43,7 @@ export default function Home() {
             transition={{ duration: 1.5, ease: "easeOut" }}
             src="/images/lega-logo.svg"
             alt="LEGA — Live Everyday With Glamour And Authenticity"
-            className="w-[min(72vw,460px)] max-h-[38vh] object-contain mb-7 drop-shadow-[0_0_32px_rgba(212,175,55,0.28)]"
+            className="w-[min(82vw,520px)] max-h-[48vh] object-contain mb-7 drop-shadow-[0_0_32px_rgba(212,175,55,0.28)]"
             fetchPriority="high"
           />
           
