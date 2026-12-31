@@ -15,7 +15,7 @@ export function Footer() {
               <img
                 src="/images/lega-logo.svg"
                 alt="LEGA — Live Everyday With Glamour And Authenticity"
-                className="w-28 h-28 object-contain cursor-pointer"
+                className="w-28 h-28 object-contain cursor-pointer" width="112" height="112"
                 loading="lazy"
               />
             </Link>
@@ -59,8 +59,8 @@ export function Footer() {
             <ul className="space-y-3 text-sm text-muted-foreground">
               <li>B-220, CR Park</li>
               <li>New Delhi-110019</li>
-              <li>care@legafashion.com</li>
-              <li>8420446661, 8240054247</li>
+              <li><a href="mailto:care@legafashion.com" className="hover:text-primary transition-colors">care@legafashion.com</a></li>
+              <li><a href="tel:+918420446661" className="hover:text-primary transition-colors">+91 84204 46661</a></li>
             </ul>
             <div className="pt-4 space-y-3">
               <h5 className="text-sm font-medium tracking-wider uppercase text-foreground">Join The LEGA World</h5>
