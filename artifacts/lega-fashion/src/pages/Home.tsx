@@ -37,24 +37,15 @@ export default function Home() {
           style={{ y, opacity }}
           className="relative z-20 flex flex-col items-center text-center px-4 max-w-4xl"
         >
-          <motion.h1 
-            initial={{ opacity: 0, scale: 0.9 }}
+          <motion.img
+            initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.5, ease: "easeOut" }}
-            className="font-serif text-6xl md:text-8xl lg:text-9xl font-bold tracking-widest text-primary mb-6"
-            style={{ textShadow: "0 0 40px rgba(212, 175, 55, 0.5)" }}
-          >
-            LEGA
-          </motion.h1>
-          
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.5 }}
-            className="font-serif text-xl md:text-3xl text-foreground mb-4 italic tracking-wide"
-          >
-            Live Everyday With Glamour And Authenticity
-          </motion.p>
+            src="/images/lega-logo.svg"
+            alt="LEGA — Live Everyday With Glamour And Authenticity"
+            className="w-[min(72vw,460px)] max-h-[38vh] object-contain mb-7 drop-shadow-[0_0_32px_rgba(212,175,55,0.28)]"
+            fetchPriority="high"
+          />
           
           <motion.p 
             initial={{ opacity: 0 }}
