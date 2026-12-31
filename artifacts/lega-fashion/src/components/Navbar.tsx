@@ -48,7 +48,7 @@ export function Navbar() {
       }`}>
         <div className="container mx-auto px-4 sm:px-6 flex min-h-[76px] items-center justify-between gap-3">
           <Link href="/">
-            <a className="flex shrink-0 items-center" aria-label="LEGA Fashion home">
+            <span className="flex shrink-0 items-center" aria-label="LEGA Fashion home">
               <img
                 src="/images/lega-logo.svg"
                 alt="LEGA — official gold monogram and wordmark"
@@ -57,7 +57,7 @@ export function Navbar() {
                 height="78"
                 fetchPriority="high"
               />
-            </a>
+            </span>
           </Link>
 
           <div className="hidden xl:flex items-center gap-6 2xl:gap-8">
@@ -70,14 +70,14 @@ export function Navbar() {
                 <Button variant="ghost" size="icon" className="text-primary hover:bg-primary/10">
                   <Sparkles className="w-5 h-5" />
                 </Button>
-              </a>
+              </span>
             </Link>
             <Link href="/membership">
-              <a className="hidden sm:block">
+              <span className="hidden sm:block">
                 <Button variant="outline" className="border-primary/50 text-primary hover:bg-primary hover:text-primary-foreground">
                   <Diamond className="w-4 h-4 mr-2" /> VIP
                 </Button>
-              </a>
+              </span>
             </Link>
             <Button
               type="button"
@@ -102,14 +102,14 @@ export function Navbar() {
             <div className="grid grid-cols-2 gap-x-6">
               {links.map(([href, label]) => (
                 <Link key={href} href={href}>
-                  <a onClick={() => setMenuOpen(false)} className="border-b border-primary/10 py-4 font-serif text-xl text-foreground hover:text-primary transition-colors">
+                  <span onClick={() => setMenuOpen(false)} className="block border-b border-primary/10 py-4 font-serif text-xl text-foreground hover:text-primary transition-colors">
                     {label}
-                  </a>
+                  </span>
                 </Link>
               ))}
             </div>
             <Link href="/membership">
-              <a onClick={() => setMenuOpen(false)} className="mt-8 block">
+              <span onClick={() => setMenuOpen(false)} className="mt-8 block">
                 <Button className="w-full h-12 bg-primary text-primary-foreground tracking-widest uppercase">Explore VIP Membership</Button>
               </a>
             </Link>
@@ -123,10 +123,10 @@ export function Navbar() {
 function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <Link href={href}>
-      <a className="text-[11px] 2xl:text-xs tracking-[0.16em] uppercase text-muted-foreground hover:text-primary transition-colors relative group whitespace-nowrap">
+      <span className="text-[11px] 2xl:text-xs tracking-[0.16em] uppercase text-muted-foreground hover:text-primary transition-colors relative group whitespace-nowrap">
         {children}
         <span className="absolute -bottom-2 left-0 h-px w-0 bg-primary transition-all duration-300 group-hover:w-full" />
-      </a>
+      </span>
     </Link>
   );
 }
