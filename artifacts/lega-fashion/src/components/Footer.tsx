@@ -68,7 +68,6 @@ export function Footer() {
                 Chat with LEGA
               </a>
             </div>
-            </div>
           </div>
         </div>
 
