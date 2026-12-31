@@ -192,7 +192,7 @@ export default function Home() {
           <p className="text-muted-foreground tracking-widest uppercase text-sm">@legafashion__</p>
         </div>
         
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
           {[1, 2, 3, 4, 5].map((i) => (
             <motion.div 
               key={i}
@@ -243,25 +243,3 @@ function FeaturedCard({ title, image, href, delay }: { title: string, image: str
   );
 }
 
-function TierCard({ title, subtitle, desc, color, glow, featured = false }: any) {
-  return (
-    <motion.div 
-      whileHover={{ y: -10 }}
-      className={`relative p-10 border ${color} bg-card flex flex-col items-center text-center transition-all duration-500`}
-      style={{ boxShadow: featured ? `0 0 40px ${glow}` : 'none' }}
-    >
-      {featured && (
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary text-primary-foreground px-4 py-1 text-[10px] tracking-widest uppercase font-bold">
-          Signature
-        </div>
-      )}
-      <h3 className="text-sm text-primary tracking-[0.2em] mb-2">{title}</h3>
-      <h4 className="font-serif text-2xl text-foreground mb-6">{subtitle}</h4>
-      <div className={`w-12 h-[1px] bg-primary/30 mb-6`} />
-      <p className="text-muted-foreground text-sm leading-relaxed mb-8">{desc}</p>
-      <Button variant={featured ? "default" : "outline"} className={`mt-auto w-full rounded-none ${featured ? 'bg-primary text-primary-foreground hover:bg-primary/90' : 'border-primary/50 text-primary hover:bg-primary/10'}`}>
-        Explore Tier
-      </Button>
-    </motion.div>
-  );
-}
