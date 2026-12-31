@@ -202,7 +202,7 @@ export default function Home() {
         </div>
         
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-          {[1, 2, 3, 4, 5, 6].map((i) => (
+          {[1, 2, 3, 4, 5].map((i) => (
             <motion.div 
               key={i}
               whileHover={{ scale: 1.05, zIndex: 10 }}
