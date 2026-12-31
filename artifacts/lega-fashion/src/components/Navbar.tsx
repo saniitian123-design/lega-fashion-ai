@@ -47,14 +47,10 @@ export function Navbar() {
           </div>
           <div className="flex items-center gap-1 sm:gap-3">
             <Link href="/ai-stylist">
-              <span aria-label="Open LEGA AI Stylist">
-                <Button variant="ghost" size="icon" className="text-primary hover:bg-primary/10"><Sparkles className="w-5 h-5" /></Button>
-              </span>
+              <span aria-label="Open LEGA AI Stylist" className="flex h-10 w-10 items-center justify-center rounded-full text-primary transition-colors hover:bg-primary/10"><Sparkles className="w-5 h-5" /></span>
             </Link>
             <Link href="/membership">
-              <span className="hidden sm:block">
-                <Button variant="outline" className="border-primary/50 text-primary hover:bg-primary hover:text-primary-foreground"><Diamond className="w-4 h-4 mr-2" /> VIP</Button>
-              </span>
+              <span className="hidden sm:flex items-center gap-2 rounded-full border border-primary/50 px-4 py-2 text-xs tracking-widest text-primary transition-colors hover:bg-primary hover:text-primary-foreground"><Diamond className="w-4 h-4" /> VIP</span>
             </Link>
             <Button type="button" variant="ghost" size="icon" className="xl:hidden text-foreground hover:text-primary" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={menuOpen} aria-controls="lega-mobile-navigation" onClick={() => setMenuOpen(open => !open)}>
               {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -75,9 +71,7 @@ export function Navbar() {
               ))}
             </div>
             <Link href="/membership">
-              <span onClick={() => setMenuOpen(false)} className="mt-8 block">
-                <Button className="w-full h-12 bg-primary text-primary-foreground tracking-widest uppercase">Explore VIP Membership</Button>
-              </span>
+              <span onClick={() => setMenuOpen(false)} className="mt-8 flex h-12 items-center justify-center bg-primary text-xs tracking-widest uppercase text-primary-foreground">Explore VIP Membership</span>
             </Link>
           </div>
         </div>
