@@ -1,7 +1,5 @@
 import { Link } from "wouter";
 import { SiInstagram, SiFacebook } from "react-icons/si";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 
 export function Footer() {
   return (
