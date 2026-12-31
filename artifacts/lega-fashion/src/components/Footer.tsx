@@ -62,18 +62,12 @@ export function Footer() {
               <li><a href="mailto:care@legafashion.com" className="hover:text-primary transition-colors">care@legafashion.com</a></li>
               <li><a href="tel:+918420446661" className="hover:text-primary transition-colors">+91 84204 46661</a></li>
             </ul>
-            <div className="pt-4 space-y-3">
-              <h5 className="text-sm font-medium tracking-wider uppercase text-foreground">Join The LEGA World</h5>
-              <div className="flex gap-2">
-                <Input
-                  type="email"
-                  placeholder="Your email address"
-                  className="bg-secondary/50 border-primary/30 focus-visible:ring-primary/50 placeholder:text-muted-foreground"
-                />
-                <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
-                  Join
-                </Button>
-              </div>
+            <div className="pt-4">
+              <h5 className="mb-3 text-sm font-medium tracking-wider uppercase text-foreground">Need a personal recommendation?</h5>
+              <a href="https://wa.me/918420446661?text=Hello%20LEGA%2C%20please%20help%20me%20discover%20the%20collection." target="_blank" rel="noopener noreferrer" className="inline-flex items-center border border-primary/40 px-4 py-3 text-xs tracking-widest uppercase text-primary transition-colors hover:bg-primary hover:text-primary-foreground">
+                Chat with LEGA
+              </a>
+            </div>
             </div>
           </div>
         </div>
