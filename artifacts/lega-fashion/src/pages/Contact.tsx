@@ -39,7 +39,7 @@ export default function Contact() {
               </div>
             </div>
             <a href="https://wa.me/918420446661?text=Hello%20LEGA%2C%20I%20would%20like%20to%20book%20a%20personal%20consultation." target="_blank" rel="noopener noreferrer">
-              <Button className="h-13 w-full rounded-none bg-primary text-primary-foreground tracking-widest uppercase"><MessageCircle className="mr-2 h-4 w-4" /> WhatsApp LEGA</Button>
+              <span className="flex h-13 w-full items-center justify-center rounded-none bg-primary text-xs tracking-widest uppercase text-primary-foreground"><MessageCircle className="mr-2 h-4 w-4" /> WhatsApp LEGA</span>
             </a>
             <p className="text-xs leading-6 text-muted-foreground">Our team will confirm availability, pricing and consultation details directly. No order is placed by sending an enquiry.</p>
           </section>
