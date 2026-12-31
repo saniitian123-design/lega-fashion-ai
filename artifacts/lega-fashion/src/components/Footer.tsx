@@ -13,7 +13,7 @@ export function Footer() {
           <div className="space-y-6">
             <Link href="/">
               <img
-                src="/images/lega-logo.png"
+                src="/images/lega-logo.svg"
                 alt="LEGA — Live Everyday With Glamour And Authenticity"
                 className="w-28 h-28 object-contain cursor-pointer"
                 loading="lazy"
