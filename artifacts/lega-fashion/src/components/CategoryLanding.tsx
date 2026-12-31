@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { Link } from "wouter";
-import { Button } from "@/components/ui/button";
 
 type CategoryLandingProps = {
   eyebrow: string;
@@ -24,14 +23,14 @@ export function CategoryLanding({ eyebrow, title, description, image, imageAlt, 
             <p className="mb-8 max-w-xl text-base leading-8 text-muted-foreground">{description}</p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <a href={enquiryUrl} target="_blank" rel="noopener noreferrer">
-                <Button className="h-13 w-full rounded-none bg-primary px-7 text-primary-foreground tracking-widest uppercase sm:w-auto">
+                <span className="inline-flex h-13 w-full items-center justify-center rounded-none bg-primary px-7 text-xs tracking-widest uppercase text-primary-foreground sm:w-auto">
                   <MessageCircle className="mr-2 h-4 w-4" /> Enquire on WhatsApp
-                </Button>
+                </span>
               </a>
               <a href="/contact">
-                <Button variant="outline" className="h-13 w-full rounded-none border-primary/50 px-7 text-primary tracking-widest uppercase sm:w-auto">
+                <span className="inline-flex h-13 w-full items-center justify-center rounded-none border border-primary/50 px-7 text-xs tracking-widest uppercase text-primary sm:w-auto">
                   Contact LEGA <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
+                </span>
               </a>
             </div>
             <p className="mt-8 max-w-lg border-l border-primary/40 pl-4 text-xs leading-6 text-muted-foreground">
