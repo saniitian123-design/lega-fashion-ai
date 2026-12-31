@@ -29,7 +29,7 @@ export function Navbar() {
             <img
               src="/images/lega-logo.svg"
               alt="LEGA — Live Everyday With Glamour And Authenticity"
-              className="h-16 w-16 sm:h-20 sm:w-20 object-contain transition-transform duration-300 group-hover:scale-105"
+              className="h-[76px] w-[76px] sm:h-24 sm:w-24 object-contain transition-transform duration-300 group-hover:scale-105"
               fetchPriority="high"
             />
           </span>
