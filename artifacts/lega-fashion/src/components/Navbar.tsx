@@ -1,79 +1,132 @@
 import { useEffect, useState } from "react";
-import { Link } from "wouter";
-import { Menu, Sparkles, Diamond } from "lucide-react";
+import { Link, useLocation } from "wouter";
+import { Menu, Sparkles, Diamond, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+
+const links = [
+  ["/collections", "Collections"],
+  ["/studio", "Studio"],
+  ["/shoes", "Shoes"],
+  ["/bags", "Bags"],
+  ["/dresses", "Dresses"],
+  ["/bridal", "Bridal"],
+  ["/limited", "Limited"],
+  ["/about", "About"],
+  ["/contact", "Contact"],
+] as const;
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [location] = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [menuOpen]);
+
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b ${
-        scrolled
-          ? "bg-background/90 backdrop-blur-md border-primary/20 py-2"
-          : "bg-transparent border-transparent py-3"
-      }`}
-    >
-      <div className="container mx-auto px-4 sm:px-6 flex items-center justify-between">
-        <Link href="/">
-          <span className="flex items-center cursor-pointer group" aria-label="LEGA Fashion home">
-            <img
-              src="/images/lega-logo.svg"
-              alt="LEGA — Live Everyday With Glamour And Authenticity"
-              className="h-[76px] w-[76px] sm:h-24 sm:w-24 object-contain transition-transform duration-300 group-hover:scale-105"
-              fetchPriority="high"
-            />
-          </span>
-        </Link>
-
-        <div className="hidden lg:flex items-center gap-8">
-          <NavLink href="/collections">Collections</NavLink>
-          <NavLink href="/studio">Studio</NavLink>
-          <NavLink href="/shoes">Shoes</NavLink>
-          <NavLink href="/bags">Bags</NavLink>
-          <NavLink href="/dresses">Dresses</NavLink>
-          <NavLink href="/bridal">Bridal</NavLink>
-          <NavLink href="/limited">Limited</NavLink>
-          <NavLink href="/about">About</NavLink>
-        </div>
-
-        <div className="flex items-center gap-4">
-          <Link href="/ai-stylist">
-            <Button variant="ghost" size="icon" className="text-primary hover:text-primary hover:bg-primary/10 transition-colors">
-              <Sparkles className="w-5 h-5" />
-            </Button>
+    <>
+      <nav className={`fixed top-0 left-0 right-0 z-50 border-b transition-all duration-500 ${
+        scrolled || menuOpen
+          ? "bg-background/95 backdrop-blur-xl border-primary/20 py-1"
+          : "bg-black/15 backdrop-blur-[2px] border-transparent py-2"
+      }`}>
+        <div className="container mx-auto px-4 sm:px-6 flex min-h-[76px] items-center justify-between gap-3">
+          <Link href="/">
+            <a className="flex shrink-0 items-center" aria-label="LEGA Fashion home">
+              <img
+                src="/images/lega-logo.svg"
+                alt="LEGA — official gold monogram and wordmark"
+                className="h-[68px] w-[68px] sm:h-[78px] sm:w-[78px] object-contain"
+                width="78"
+                height="78"
+                fetchPriority="high"
+              />
+            </a>
           </Link>
-          <Link href="/membership">
-            <Button variant="outline" className="hidden sm:flex border-primary/50 text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300">
-              <Diamond className="w-4 h-4 mr-2" />
-              VIP
+
+          <div className="hidden xl:flex items-center gap-6 2xl:gap-8">
+            {links.map(([href, label]) => <NavLink key={href} href={href}>{label}</NavLink>)}
+          </div>
+
+          <div className="flex items-center gap-1 sm:gap-3">
+            <Link href="/ai-stylist">
+              <a aria-label="Open LEGA AI Stylist">
+                <Button variant="ghost" size="icon" className="text-primary hover:bg-primary/10">
+                  <Sparkles className="w-5 h-5" />
+                </Button>
+              </a>
+            </Link>
+            <Link href="/membership">
+              <a className="hidden sm:block">
+                <Button variant="outline" className="border-primary/50 text-primary hover:bg-primary hover:text-primary-foreground">
+                  <Diamond className="w-4 h-4 mr-2" /> VIP
+                </Button>
+              </a>
+            </Link>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              className="xl:hidden text-foreground hover:text-primary"
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={menuOpen}
+              aria-controls="lega-mobile-navigation"
+              onClick={() => setMenuOpen(open => !open)}
+            >
+              {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </Button>
-          </Link>
-          <Button variant="ghost" size="icon" className="lg:hidden text-foreground hover:text-primary" aria-label="Open navigation menu">
-            <Menu className="w-6 h-6" />
-          </Button>
+          </div>
         </div>
-      </div>
-    </nav>
+      </nav>
+
+      {menuOpen && (
+        <div id="lega-mobile-navigation" className="fixed inset-x-0 top-[78px] bottom-0 z-40 overflow-y-auto border-t border-primary/20 bg-background/98 backdrop-blur-xl xl:hidden">
+          <div className="container mx-auto max-w-xl px-6 py-8">
+            <p className="mb-5 text-[10px] tracking-[0.3em] uppercase text-primary">Discover LEGA</p>
+            <div className="grid grid-cols-2 gap-x-6">
+              {links.map(([href, label]) => (
+                <Link key={href} href={href}>
+                  <a onClick={() => setMenuOpen(false)} className="border-b border-primary/10 py-4 font-serif text-xl text-foreground hover:text-primary transition-colors">
+                    {label}
+                  </a>
+                </Link>
+              ))}
+            </div>
+            <Link href="/membership">
+              <a onClick={() => setMenuOpen(false)} className="mt-8 block">
+                <Button className="w-full h-12 bg-primary text-primary-foreground tracking-widest uppercase">Explore VIP Membership</Button>
+              </a>
+            </Link>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 
 function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <Link href={href}>
-      <span className="text-sm tracking-widest uppercase text-muted-foreground hover:text-primary transition-colors cursor-pointer relative group">
+      <a className="text-[11px] 2xl:text-xs tracking-[0.16em] uppercase text-muted-foreground hover:text-primary transition-colors relative group whitespace-nowrap">
         {children}
-        <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-primary transition-all duration-300 group-hover:w-full"></span>
-      </span>
+        <span className="absolute -bottom-2 left-0 h-px w-0 bg-primary transition-all duration-300 group-hover:w-full" />
+      </a>
     </Link>
   );
 }
