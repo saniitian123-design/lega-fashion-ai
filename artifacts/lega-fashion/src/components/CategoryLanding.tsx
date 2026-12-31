@@ -28,13 +28,11 @@ export function CategoryLanding({ eyebrow, title, description, image, imageAlt, 
                   <MessageCircle className="mr-2 h-4 w-4" /> Enquire on WhatsApp
                 </Button>
               </a>
-              <Link href="/contact">
-                <a>
-                  <Button variant="outline" className="h-13 w-full rounded-none border-primary/50 px-7 text-primary tracking-widest uppercase sm:w-auto">
-                    Contact LEGA <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                </a>
-              </Link>
+              <a href="/contact">
+                <Button variant="outline" className="h-13 w-full rounded-none border-primary/50 px-7 text-primary tracking-widest uppercase sm:w-auto">
+                  Contact LEGA <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </a>
             </div>
             <p className="mt-8 max-w-lg border-l border-primary/40 pl-4 text-xs leading-6 text-muted-foreground">
               {note || "Our team can help with current availability, pricing, sizes and personalised requests. Product details are confirmed directly before an order is placed."}
