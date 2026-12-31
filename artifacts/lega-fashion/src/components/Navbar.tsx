@@ -19,20 +19,20 @@ export function Navbar() {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b ${
         scrolled
-          ? "bg-background/80 backdrop-blur-md border-primary/20 py-3"
-          : "bg-transparent border-transparent py-5"
+          ? "bg-background/90 backdrop-blur-md border-primary/20 py-2"
+          : "bg-transparent border-transparent py-3"
       }`}
     >
-      <div className="container mx-auto px-6 flex items-center justify-between">
+      <div className="container mx-auto px-4 sm:px-6 flex items-center justify-between">
         <Link href="/">
-          <div className="flex items-center gap-2 cursor-pointer group">
-            <span
-              className="font-serif text-3xl font-bold tracking-widest text-foreground transition-all duration-300 group-hover:text-primary"
-              style={{ textShadow: scrolled ? "none" : "0 0 15px rgba(212, 175, 55, 0.4)" }}
-            >
-              LEGA
-            </span>
-          </div>
+          <span className="flex items-center cursor-pointer group" aria-label="LEGA Fashion home">
+            <img
+              src="/images/lega-logo.png"
+              alt="LEGA — Live Everyday With Glamour And Authenticity"
+              className="h-14 w-14 sm:h-16 sm:w-16 object-contain transition-transform duration-300 group-hover:scale-105"
+              fetchPriority="high"
+            />
+          </span>
         </Link>
 
         <div className="hidden lg:flex items-center gap-8">
@@ -58,7 +58,7 @@ export function Navbar() {
               VIP
             </Button>
           </Link>
-          <Button variant="ghost" size="icon" className="lg:hidden text-foreground hover:text-primary">
+          <Button variant="ghost" size="icon" className="lg:hidden text-foreground hover:text-primary" aria-label="Open navigation menu">
             <Menu className="w-6 h-6" />
           </Button>
         </div>
