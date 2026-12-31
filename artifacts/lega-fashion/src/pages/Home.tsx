@@ -137,9 +137,9 @@ export default function Home() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.05),transparent_50%)] pointer-events-none" />
         <div className="container mx-auto px-6 text-center max-w-3xl relative z-10">
           <span className="text-primary text-sm font-medium tracking-[0.2em] uppercase mb-4 block">The Future Of Fashion</span>
-          <h2 className="font-serif text-4xl md:text-6xl text-foreground mb-8">Experience AI-Powered Design</h2>
+          <h2 className="font-serif text-4xl md:text-6xl text-foreground mb-8">Create a Look That Is Yours</h2>
           <p className="text-muted-foreground text-lg mb-10">
-            Step into our virtual atelier. Describe your dream outfit, customize every detail, and let our AI bring your vision to life before it's meticulously crafted for you.
+            Share your preferred fabric, colour and silhouette with the LEGA team. We will discuss your ideas, design possibilities and next steps with you.
           </p>
           <Link href="/studio">
             <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 h-14 px-10 text-sm tracking-widest uppercase rounded-none shadow-[0_0_20px_rgba(212,175,55,0.3)]">
@@ -149,36 +149,27 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Price Tiers */}
-      <section className="py-32 container mx-auto px-6">
-        <div className="text-center mb-20">
-          <h2 className="font-serif text-4xl md:text-5xl text-foreground mb-4">Luxury For Every Journey</h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">Three distinct collections designed to accompany you through every stage of your style evolution.</p>
+      {/* Style discovery */}
+      <section className="py-28 container mx-auto px-6">
+        <div className="mx-auto mb-14 max-w-2xl text-center">
+          <span className="mb-4 block text-xs tracking-[0.25em] uppercase text-primary">Find your expression</span>
+          <h2 className="mb-5 font-serif text-4xl text-foreground md:text-5xl">A World of LEGA</h2>
+          <p className="text-muted-foreground leading-relaxed">Explore the collections and speak with our team about current pieces, styling and personal requests.</p>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          <TierCard 
-            title="LOW LUXURY" 
-            subtitle="Affordable Premium"
-            desc="Accessible elegance for the modern everyday wardrobe. Premium materials with subtle design notes."
-            color="border-white/10"
-            glow="rgba(255,255,255,0.05)"
-          />
-          <TierCard 
-            title="MID LUXURY" 
-            subtitle="Elite Collection"
-            desc="The core LEGA experience. Distinctive silhouettes, advanced fabrics, and unmistakable presence."
-            color="border-primary/40"
-            glow="rgba(212,175,55,0.15)"
-            featured
-          />
-          <TierCard 
-            title="HIGH LUXURY" 
-            subtitle="Ultra Premium Designer"
-            desc="Our most exclusive pieces. Haute couture craftsmanship, rare materials, and visionary design."
-            color="border-primary"
-            glow="rgba(212,175,55,0.3)"
-          />
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+          {[
+            { title: "Dresses", href: "/dresses", image: "/images/dress-featured.png" },
+            { title: "Shoes", href: "/shoes", image: "/images/shoes-featured.png" },
+            { title: "Bags", href: "/bags", image: "/images/bags-featured.png" },
+          ].map((item) => (
+            <Link key={item.href} href={item.href}>
+              <span className="group relative block aspect-[4/5] overflow-hidden border border-primary/20">
+                <img src={item.image} alt={`Explore LEGA ${item.title}`} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+                <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                <span className="absolute bottom-6 left-6 font-serif text-3xl text-white">{item.title}</span>
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
 
